@@ -35,6 +35,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidWeakHashAlgorithmsRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` uses the MD5 or SHA-1 algorithm.";
+    private static final String HINT =
+            "Use SHA-256 or stronger instead of `%s`.";
+
     private static final Set<String> WEAK_ALGORITHM_FUNCTIONS = Set.of(
             // Hashing
             "hashMd5",
@@ -49,7 +54,7 @@ public class AvoidWeakHashAlgorithmsRule implements CryptoFunctionRule {
 
     @Override
     public void analyze(FunctionContext context) {
-        context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+        context.reportIssue(getRuleId(), MESSAGE, HINT);
     }
 
     @Override

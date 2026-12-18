@@ -39,6 +39,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidShortAuthenticationTagsRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` uses an authentication tag shorter than 96 bits.";
+    private static final String HINT =
+            "Use the default 128-bit tag with `%s`.";
+
     private static final String TAG_SIZE_PARAM = "tagSize";
     private static final int MINIMUM_TAG_SIZE = 96;
     private static final Set<String> GCM_FUNCTIONS = Set.of("encryptAesGcm", "decryptAesGcm");
@@ -48,7 +53,7 @@ public class AvoidShortAuthenticationTagsRule implements CryptoFunctionRule {
         Optional<ExpressionNode> tagSize = context.getStableParamExpression(TAG_SIZE_PARAM);
         // If the parameter is absent the default of 128 applies, which is secure.
         if (tagSize.isPresent() && hasLowerIntegerValue(tagSize.get(), MINIMUM_TAG_SIZE, context.semanticModel())) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 
