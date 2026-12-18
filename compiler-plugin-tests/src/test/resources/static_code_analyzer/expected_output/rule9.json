@@ -13,7 +13,7 @@
     "rule": {
       "id": "ballerina/crypto:9",
       "numericId": 9,
-      "name": "Avoid discarding the result of a verification",
+      "name": "Verification results should not be discarded",
       "description": "The result of a signature, password hash or MAC verification is discarded.",
       "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
@@ -63,7 +63,7 @@
     "rule": {
       "id": "ballerina/crypto:9",
       "numericId": 9,
-      "name": "Avoid discarding the result of a verification",
+      "name": "Verification results should not be discarded",
       "description": "The result of a signature, password hash or MAC verification is discarded.",
       "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
@@ -113,7 +113,7 @@
     "rule": {
       "id": "ballerina/crypto:9",
       "numericId": 9,
-      "name": "Avoid discarding the result of a verification",
+      "name": "Verification results should not be discarded",
       "description": "The result of a signature, password hash or MAC verification is discarded.",
       "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
@@ -163,7 +163,7 @@
     "rule": {
       "id": "ballerina/crypto:9",
       "numericId": 9,
-      "name": "Avoid discarding the result of a verification",
+      "name": "Verification results should not be discarded",
       "description": "The result of a signature, password hash or MAC verification is discarded.",
       "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
@@ -213,7 +213,7 @@
     "rule": {
       "id": "ballerina/crypto:9",
       "numericId": 9,
-      "name": "Avoid discarding the result of a verification",
+      "name": "Verification results should not be discarded",
       "description": "The result of a signature, password hash or MAC verification is discarded.",
       "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
@@ -263,7 +263,7 @@
     "rule": {
       "id": "ballerina/crypto:9",
       "numericId": 9,
-      "name": "Avoid discarding the result of a verification",
+      "name": "Verification results should not be discarded",
       "description": "The result of a signature, password hash or MAC verification is discarded.",
       "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",

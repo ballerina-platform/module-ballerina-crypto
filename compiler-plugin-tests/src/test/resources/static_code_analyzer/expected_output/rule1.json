@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -138,7 +138,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -225,7 +225,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -312,7 +312,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -361,7 +361,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -410,7 +410,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -459,7 +459,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -508,7 +508,7 @@
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "name": "Avoid hard-coded initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
       "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
       "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
@@ -530,7 +530,7 @@
           }
         ]
       },
-      "remediationEffort": "EASY",
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
@@ -556,7 +556,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -660,7 +660,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -709,7 +709,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -758,7 +758,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",

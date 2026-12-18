@@ -13,7 +13,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
@@ -61,7 +61,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
@@ -109,7 +109,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
@@ -157,7 +157,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
@@ -205,7 +205,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
@@ -253,7 +253,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
@@ -301,7 +301,7 @@
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
-      "name": "Avoid using short authentication tags for AES-GCM encryption",
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
       "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
