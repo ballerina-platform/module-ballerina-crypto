@@ -2,1021 +2,3314 @@
   {
     "location": {
       "filePath": "argon_func.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 726,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/argon_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func_var_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func_var_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_inline_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_inline_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_mod_var_named_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 763,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_mod_var_pos_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 757,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_func_var_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_func_var_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_hex_work_factor.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_hex_work_factor.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_hex_work_factor.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_inline_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_inline_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_mod_var_named_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 701,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_mod_var_pos_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 699,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_func.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_func_var_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_func_var_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_inline_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_inline_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_mod_var_named_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 711,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_mod_var_pos_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 709,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_pos_arg.bal"
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "Public function `ArgonFunc` is not `isolated`.",
+    "hint": "Mark function `ArgonFunc` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d6ecd243da546eb55604e75e145d10d5:1"
+    }
   },
   {
     "location": {
       "filePath": "argon_func.bal",
-      "startLine": 31,
-      "endLine": 31,
-      "startColumn": 14,
-      "endColumn": 46,
-      "startOffset": 1238,
-      "length": 32
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func.bal",
-      "startLine": 33,
-      "endLine": 33,
-      "startColumn": 14,
-      "endColumn": 58,
-      "startOffset": 1300,
-      "length": 44
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func.bal",
-      "startLine": 35,
-      "endLine": 35,
-      "startColumn": 14,
-      "endColumn": 60,
-      "startOffset": 1388,
-      "length": 46
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func.bal",
-      "startLine": 37,
-      "endLine": 37,
-      "startColumn": 14,
-      "endColumn": 64,
-      "startOffset": 1485,
-      "length": 50
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func_var_named_arg.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 21,
-      "endColumn": 117,
-      "startOffset": 857,
-      "length": 96
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_func_var_pos_arg.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 21,
-      "endColumn": 81,
-      "startOffset": 855,
-      "length": 60
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_inline_named_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 96,
-      "startOffset": 778,
-      "length": 75
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_inline_pos_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 60,
-      "startOffset": 776,
-      "length": 39
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_mod_var_named_arg.bal",
       "startLine": 24,
       "endLine": 24,
-      "startColumn": 21,
-      "endColumn": 150,
-      "startOffset": 878,
-      "length": 129
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "argon_mod_var_pos_arg.bal",
-      "startLine": 24,
-      "endLine": 24,
-      "startColumn": 21,
-      "endColumn": 144,
-      "startOffset": 870,
-      "length": 123
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/argon_mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_func_var_named_arg.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 21,
-      "endColumn": 73,
-      "startOffset": 810,
-      "length": 52
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_func_var_pos_arg.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 21,
-      "endColumn": 60,
-      "startOffset": 808,
-      "length": 39
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_hex_work_factor.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 66,
-      "startOffset": 784,
-      "length": 45
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_hex_work_factor.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_hex_work_factor.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_inline_named_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 64,
-      "startOffset": 779,
-      "length": 43
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_inline_pos_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 51,
-      "startOffset": 777,
-      "length": 30
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_mod_var_named_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 21,
-      "endColumn": 84,
-      "startOffset": 817,
-      "length": 63
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "bcrypt_mod_var_pos_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 21,
-      "endColumn": 69,
-      "startOffset": 813,
-      "length": 48
-    },
-    "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/bcrypt_mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "pbkdf2_func.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 14,
+      "startColumn": 33,
       "endColumn": 43,
-      "startOffset": 850,
-      "length": 29
+      "startOffset": 876,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6bee136f11db389e4ce5e75da153a29d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 26,
+      "endLine": 26,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1005,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7a91a1aab5a5db197a98abdc74cb08df:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1128,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "571c992b503d3bd6db7db48a3635c8ea:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 15,
+      "endColumn": 47,
+      "startOffset": 1238,
+      "length": 32,
+      "snippet": "crypto:hashArgon2(\"password\", 1)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "75c3d50a719bbb5b3af02f7110a62224:1"
+    }
   },
   {
     "location": {
-      "filePath": "pbkdf2_func.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 14,
-      "endColumn": 68,
-      "startOffset": 928,
-      "length": 54
+      "filePath": "argon_func.bal",
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1256,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "decba3fbdffc9738965dc831c4bb79bb:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 34,
+      "endLine": 34,
+      "startColumn": 15,
+      "endColumn": 59,
+      "startOffset": 1300,
+      "length": 44,
+      "snippet": "crypto:hashArgon2(\"password\", memory = 8192)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c9dace368a342017ef1a09ed0a9c3574:1"
+    }
   },
   {
     "location": {
-      "filePath": "pbkdf2_func.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 14,
-      "endColumn": 70,
-      "startOffset": 998,
-      "length": 56
+      "filePath": "argon_func.bal",
+      "startLine": 34,
+      "endLine": 34,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1318,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a259c51e833bb9404532b1ea89c497f2:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 36,
+      "endLine": 36,
+      "startColumn": 15,
+      "endColumn": 61,
+      "startOffset": 1388,
+      "length": 46,
+      "snippet": "crypto:hashArgon2(\"password\", memory = MEMORY)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c5b20a9417eaa5621f24467e314ea508:1"
+    }
   },
   {
     "location": {
-      "filePath": "pbkdf2_func.bal",
-      "startLine": 24,
-      "endLine": 24,
-      "startColumn": 14,
-      "endColumn": 70,
-      "startOffset": 1070,
-      "length": 56
+      "filePath": "argon_func.bal",
+      "startLine": 36,
+      "endLine": 36,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1406,
+      "length": 10,
+      "snippet": "\"password\""
     },
     "rule": {
-      "id": "ballerina/crypto:2",
-      "numericId": 2,
-      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a11fbbb7e594dd26581740560f30cccd:1"
+    }
   },
   {
     "location": {
-      "filePath": "pbkdf2_func.bal",
+      "filePath": "argon_func.bal",
       "startLine": 38,
       "endLine": 38,
-      "startColumn": 14,
-      "endColumn": 66,
-      "startOffset": 1665,
-      "length": 52
+      "startColumn": 15,
+      "endColumn": 65,
+      "startOffset": 1485,
+      "length": 50,
+      "snippet": "crypto:hashArgon2(\"password\", memory = mod:MEMORY)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b7634f93f738246ec262d801f5be7d68:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1503,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e20421e0f2c01038b1cb926b6ff44a06:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func.bal",
+      "startLine": 41,
+      "endLine": 41,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1679,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7cce6967eafad5c3dce3a466dc3bed2a:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func_var_named_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_named_arg.bal",
+    "message": "Public function `ArgonFuncVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `ArgonFuncVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "024c418e95b2b84730bb446d920b7813:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func_var_named_arg.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 22,
+      "endColumn": 118,
+      "startOffset": 857,
+      "length": 96,
+      "snippet": "crypto:hashArgon2(password, iterations = iterations, memory = memory, parallelism = parallelism)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_named_arg.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "367ac2ee4be68e009eb0e565824c5bb5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func_var_pos_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_pos_arg.bal",
+    "message": "Public function `ArgonFuncVarPosArg` is not `isolated`.",
+    "hint": "Mark function `ArgonFuncVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "caf90ac12007c21518a9a25964313799:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_func_var_pos_arg.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 22,
+      "endColumn": 82,
+      "startOffset": 855,
+      "length": 60,
+      "snippet": "crypto:hashArgon2(password, iterations, memory, parallelism)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_pos_arg.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6ff66dc8206085e4c7dde5c65fd2ec55:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_inline_named_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_named_arg.bal",
+    "message": "Public function `ArgonNamedArg` is not `isolated`.",
+    "hint": "Mark function `ArgonNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "04c369076373b06acf3b066efe39c127:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_inline_named_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 97,
+      "startOffset": 778,
+      "length": 75,
+      "snippet": "crypto:hashArgon2(password, iterations = 1, memory = 1024, parallelism = 0)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_named_arg.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "2da9a3d59770461f0a0f1025b808d592:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_inline_pos_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_pos_arg.bal",
+    "message": "Public function `ArgonPosArg` is not `isolated`.",
+    "hint": "Mark function `ArgonPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "01ea23c4109b396b914979ddba1a733b:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_inline_pos_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 61,
+      "startOffset": 776,
+      "length": 39,
+      "snippet": "crypto:hashArgon2(password, 1, 1024, 0)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_pos_arg.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6a4dbd1a32e4faaef106bc40af203fd1:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_mod_var_named_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 763,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_named_arg.bal",
+    "message": "Public function `ArgonModVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `ArgonModVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c7d7fc05d5ad4cf3221d0797a551d731:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_mod_var_named_arg.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 22,
+      "endColumn": 151,
+      "startOffset": 878,
+      "length": 129,
+      "snippet": "crypto:hashArgon2(password, iterations = iterationsModVarNamed, memory = memoryModVarNamed, parallelism = parallelismModVarNamed)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_named_arg.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "87c14eff6c9360a72cf964320855d59d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_mod_var_pos_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 757,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_pos_arg.bal",
+    "message": "Public function `ArgonModVarPosArg` is not `isolated`.",
+    "hint": "Mark function `ArgonModVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "83b469d3085fed83b8c0a8c05cf0d796:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "argon_mod_var_pos_arg.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 22,
+      "endColumn": 145,
+      "startOffset": 870,
+      "length": 123,
+      "snippet": "crypto:hashArgon2(password, iterations = iterationsModVarPos, memory = memoryModVarPos, parallelism = parallelismModVarPos)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "argon_mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_pos_arg.bal",
+    "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b9ac7a317b7f5f6ab6a1f587620fd710:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_func_var_named_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_named_arg.bal",
+    "message": "Public function `bcryptFuncVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `bcryptFuncVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fc371fee250ba0fd8479a63f4b0aada1:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_func_var_named_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 74,
+      "startOffset": 810,
+      "length": 52,
+      "snippet": "crypto:hashBcrypt(password, workFactor = workFactor)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_named_arg.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1f149dad8cb440415021ab6359fd9443:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_func_var_pos_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_pos_arg.bal",
+    "message": "Public function `bcryptFuncVarPosArg` is not `isolated`.",
+    "hint": "Mark function `bcryptFuncVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6ac04fd08cc361115b1ad6f1270e53f0:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_func_var_pos_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 61,
+      "startOffset": 808,
+      "length": 39,
+      "snippet": "crypto:hashBcrypt(password, workFactor)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_pos_arg.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e4016ded97862ea287c5b09c2a1b160d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_hex_work_factor.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_hex_work_factor.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_hex_work_factor.bal",
+    "message": "Public function `bcryptHexWorkFactor` is not `isolated`.",
+    "hint": "Mark function `bcryptHexWorkFactor` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1b6a732c7154d925be0b895cffee6739:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_hex_work_factor.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 67,
+      "startOffset": 784,
+      "length": 45,
+      "snippet": "crypto:hashBcrypt(password, workFactor = 0x4)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_hex_work_factor.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_hex_work_factor.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0bed76f23436f803a04f1439c441ed35:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_inline_named_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_named_arg.bal",
+    "message": "Public function `bcryptNamedArg` is not `isolated`.",
+    "hint": "Mark function `bcryptNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "2a674576f49cc5a8155a48dc43353a1f:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_inline_named_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 65,
+      "startOffset": 779,
+      "length": 43,
+      "snippet": "crypto:hashBcrypt(password, workFactor = 9)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_named_arg.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "71f588d2dab7cd11bfcf78c4b17dc472:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_inline_pos_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_pos_arg.bal",
+    "message": "Public function `bcryptPosArg` is not `isolated`.",
+    "hint": "Mark function `bcryptPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "faa4971ea38f4438a6abeb4520ae806e:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_inline_pos_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 52,
+      "startOffset": 777,
+      "length": 30,
+      "snippet": "crypto:hashBcrypt(password, 9)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_pos_arg.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b4e6ed47085706fad0fb899db989628b:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_mod_var_named_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 701,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_named_arg.bal",
+    "message": "Public function `bcryptModVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `bcryptModVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "257047dddaa021d1e6a86fe14d5e96e6:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_mod_var_named_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 85,
+      "startOffset": 817,
+      "length": 63,
+      "snippet": "crypto:hashBcrypt(password, workFactor = workFactorModVarNamed)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_named_arg.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "dea4990126a1af1dd1fdbdaee6c70d46:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_mod_var_pos_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 699,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_pos_arg.bal",
+    "message": "Public function `bcryptModVarPosArg` is not `isolated`.",
+    "hint": "Mark function `bcryptModVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1a4589157fd20d5a948306b7bf10c12b:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "bcrypt_mod_var_pos_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 70,
+      "startOffset": 813,
+      "length": 48,
+      "snippet": "crypto:hashBcrypt(password, workFactorModVarPos)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "bcrypt_mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_pos_arg.bal",
+    "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a0ae35f2b35469be024ba8fef7c6eb4f:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "Public function `pbkdf2Func` is not `isolated`.",
+    "hint": "Mark function `pbkdf2Func` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "807fa156d0f74f45646221d2ba700544:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 15,
+      "endColumn": 44,
+      "startOffset": 850,
+      "length": 29,
+      "snippet": "crypto:hashPbkdf2(\"password\")"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e109009ddcd35961ca806d1644f70873:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 868,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "bba428524347961c19fdce721b15a7d7:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 15,
+      "endColumn": 69,
+      "startOffset": 928,
+      "length": 54,
+      "snippet": "crypto:hashPbkdf2(\"password\", algorithm = crypto:SHA1)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7176d8f1e670a772c329ebebd0dcc0df:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 946,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a008141380b2b428fa213ab6de49954a:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 15,
+      "endColumn": 71,
+      "startOffset": 998,
+      "length": 56,
+      "snippet": "crypto:hashPbkdf2(\"password\", algorithm = crypto:SHA256)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6deea01dbd776b73004bd06f714aa06c:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1016,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f6c4e16a19fbb24e7d229630284de413:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 15,
+      "endColumn": 71,
+      "startOffset": 1070,
+      "length": 56,
+      "snippet": "crypto:hashPbkdf2(\"password\", algorithm = crypto:SHA512)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "4a397b59607ee9ca2d9d38b64f6384fd:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1088,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "04592869a38f808b2e1f673eb82a61c4:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 29,
+      "endLine": 29,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1264,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c2c8adc29105cb8e253cbcb705cdbfe8:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1317,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "2f804d220c1107cd63ffdd898c4cb930:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 33,
+      "endLine": 33,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1452,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "821753dfd9646e08a02aaedc69876664:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 36,
+      "endLine": 36,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1592,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "15fe82378f112448fc02c51c04385981:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_func.bal",
       "startLine": 39,
       "endLine": 39,
-      "startColumn": 14,
-      "endColumn": 59,
-      "startOffset": 1733,
-      "length": 45
+      "startColumn": 15,
+      "endColumn": 67,
+      "startOffset": 1665,
+      "length": 52,
+      "snippet": "crypto:hashPbkdf2(\"password\", 200000, crypto:SHA256)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "8b63802b895ed21746205146bd5d3bcf:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 39,
+      "endLine": 39,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1683,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "188ad2a887ce551b8c67989da9d3f1d3:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_func.bal",
       "startLine": 40,
       "endLine": 40,
-      "startColumn": 14,
-      "endColumn": 66,
-      "startOffset": 1794,
-      "length": 52
+      "startColumn": 15,
+      "endColumn": 60,
+      "startOffset": 1733,
+      "length": 45,
+      "snippet": "crypto:hashPbkdf2(\"password\", 900000, \"SHA1\")"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal"
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "01d65a505115a3b1e18a273e5ea68ef0:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 40,
+      "endLine": 40,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1751,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "082d0968d48b0757a99c86eca9b879da:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 41,
+      "endLine": 41,
+      "startColumn": 15,
+      "endColumn": 67,
+      "startOffset": 1794,
+      "length": 52,
+      "snippet": "crypto:hashPbkdf2(\"password\", 200000, crypto:SHA512)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:2",
+      "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
+      "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "cce0da5ca68b396542090ca128fb2475:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func.bal",
+      "startLine": 41,
+      "endLine": 41,
+      "startColumn": 33,
+      "endColumn": 43,
+      "startOffset": 1812,
+      "length": 10,
+      "snippet": "\"password\""
+    },
+    "rule": {
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "572adf8e59ea7357a5f0945c143975e5:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_func_var_named_arg.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 21,
-      "endColumn": 73,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_named_arg.bal",
+    "message": "Public function `pbkdf2FuncVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `pbkdf2FuncVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7dbd3c3a39988901642557691f40a54d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func_var_named_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 74,
       "startOffset": 814,
-      "length": 52
+      "length": 52,
+      "snippet": "crypto:hashPbkdf2(password, iterations = iterations)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_named_arg.bal"
+    "fileName": "pbkdf2_func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_named_arg.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6211d13a640842dcf95dc6e643f8cd95:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_func_var_pos_arg.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 21,
-      "endColumn": 60,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_pos_arg.bal",
+    "message": "Public function `pbkdf2FuncVarPosArg` is not `isolated`.",
+    "hint": "Mark function `pbkdf2FuncVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "842f8b68137cbf4ff04d8f6d7b536695:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_func_var_pos_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 61,
       "startOffset": 812,
-      "length": 39
+      "length": 39,
+      "snippet": "crypto:hashPbkdf2(password, iterations)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_pos_arg.bal"
+    "fileName": "pbkdf2_func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_pos_arg.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "5b598e02dc4786f031b5b714b8902f49:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_inline_named_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 68,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_named_arg.bal",
+    "message": "Public function `pbkdf2NamedArg` is not `isolated`.",
+    "hint": "Mark function `pbkdf2NamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "afb1ec7ec24c96a5f4a24c89f086cae5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_inline_named_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 69,
       "startOffset": 779,
-      "length": 47
+      "length": 47,
+      "snippet": "crypto:hashPbkdf2(password, iterations = 90000)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_named_arg.bal"
+    "fileName": "pbkdf2_inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_named_arg.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "3729b937ce4ec69541fe5bae66e1c729:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_inline_pos_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 21,
-      "endColumn": 55,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_pos_arg.bal",
+    "message": "Public function `pbkdf2PosArg` is not `isolated`.",
+    "hint": "Mark function `pbkdf2PosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "363f0ee39a287ce8747c124cf5409db6:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_inline_pos_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 56,
       "startOffset": 777,
-      "length": 34
+      "length": 34,
+      "snippet": "crypto:hashPbkdf2(password, 90000)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_pos_arg.bal"
+    "fileName": "pbkdf2_inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_pos_arg.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "83121f0cc631370e0ad92bdb0c6d104e:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_mod_var_named_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 21,
-      "endColumn": 90,
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 711,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_named_arg.bal",
+    "message": "Public function `pbkdf2ModVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `pbkdf2ModVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "4f2bbc23278d051dc2791ec6315e3694:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_mod_var_named_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 91,
       "startOffset": 827,
-      "length": 69
+      "length": 69,
+      "snippet": "crypto:hashPbkdf2(password, iterations = iterationspbkdf2ModVarNamed)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_named_arg.bal"
+    "fileName": "pbkdf2_mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_named_arg.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d747923659dc4dd6777cd0ab37e08442:1"
+    }
   },
   {
     "location": {
       "filePath": "pbkdf2_mod_var_pos_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 21,
-      "endColumn": 75,
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 709,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "pbkdf2_mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_pos_arg.bal",
+    "message": "Public function `pbkdf2ModVarPosArg` is not `isolated`.",
+    "hint": "Mark function `pbkdf2ModVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "411557f30652890c08709e12eb385eed:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "pbkdf2_mod_var_pos_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 76,
       "startOffset": 823,
-      "length": 54
+      "length": 54,
+      "snippet": "crypto:hashPbkdf2(password, iterationspbkdf2ModVarPos)"
     },
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+      "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "hashing"
+      ],
+      "standards": {
+        "cwe": [
+          916,
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule2/pbkdf2_mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_pos_arg.bal"
+    "fileName": "pbkdf2_mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_pos_arg.bal",
+    "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7003be76828dfa8dc48707444d8f7ffb:1"
+    }
   }
 ]

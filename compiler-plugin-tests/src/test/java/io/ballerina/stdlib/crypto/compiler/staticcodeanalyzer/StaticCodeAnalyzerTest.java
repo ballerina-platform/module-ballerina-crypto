@@ -45,15 +45,6 @@ import java.util.List;
 import java.util.Locale;
 
 import static io.ballerina.scan.RuleKind.VULNERABILITY;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_FAST_HASH_ALGORITHMS;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_HARD_CODED_INITIALIZATION_VECTORS;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_HARDCODED_KEY_MATERIAL;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_WEAK_PGP_ALGORITHMS;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.ENSURE_PGP_INTEGRITY_CHECK;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_SHORT_AUTHENTICATION_TAGS;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.ENSURE_VERIFICATION_RESULT_USED;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_WEAK_HASH_ALGORITHMS;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.AVOID_WEAK_CIPHER_ALGORITHMS;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 public class StaticCodeAnalyzerTest {
@@ -74,15 +65,18 @@ public class StaticCodeAnalyzerTest {
             JsonNode ruleNode = findRuleById(rulesArray, rule.getId());
             Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
             Assert.assertEquals(ruleNode.get("kind").asText(), VULNERABILITY.toString());
-            Assert.assertEquals(ruleNode.get("description").asText(), rule.getDescription());
             validateEnrichedRuleMetadata(ruleNode);
         }
     }
 
     private void validateEnrichedRuleMetadata(JsonNode ruleNode) {
         assertNonBlankText(ruleNode, "name");
+        assertNonBlankText(ruleNode, "description");
         assertNonBlankText(ruleNode, "severity");
         assertNonBlankText(ruleNode, "fullDescription");
+        assertNonBlankText(ruleNode, "message");
+        assertNonBlankText(ruleNode, "hint");
+        assertNonBlankText(ruleNode, "remediationEffort");
 
         JsonNode tags = ruleNode.get("tags");
         Assert.assertTrue(tags != null && tags.isArray() && !tags.isEmpty(), "tags should be a non-empty array");
@@ -125,65 +119,35 @@ public class StaticCodeAnalyzerTest {
         TestRunner testRunner = setupTestRunner(targetPackagePath, printStream);
         testRunner.performScan();
 
-        validateRules(testRunner.getRules());
+        validateRules(testRunner.getRules(), new ObjectMapper().readTree(Files.readString(JSON_RULES_FILE_PATH)));
         validateIssues(rule, testRunner.getIssues());
         validateOutput(console, targetPackageName);
 
         console.reset();
     }
 
-    private TestRunner setupTestRunner(Path targetPackagePath, PrintStream printStream) {
+    private TestRunner setupTestRunner(Path targetPackagePath, PrintStream printStream) throws IOException {
+        lockDependencies(targetPackagePath);
         Project project = BuildProject.load(getEnvironmentBuilder(), targetPackagePath);
         TestOptions options = TestOptions.builder(project).setOutputStream(printStream).build();
         return new TestRunner(options);
     }
 
-    private void validateRules(List<Rule> rules) {
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:1",
-                AVOID_WEAK_CIPHER_ALGORITHMS.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:2",
-                AVOID_FAST_HASH_ALGORITHMS.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:3",
-                AVOID_HARD_CODED_INITIALIZATION_VECTORS.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:4",
-                AVOID_WEAK_HASH_ALGORITHMS.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:5",
-                AVOID_HARDCODED_KEY_MATERIAL.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:6",
-                AVOID_WEAK_PGP_ALGORITHMS.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:7",
-                ENSURE_PGP_INTEGRITY_CHECK.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:8",
-                AVOID_SHORT_AUTHENTICATION_TAGS.getDescription(),
-                VULNERABILITY);
-        Assertions.assertRule(
-                rules,
-                "ballerina/crypto:9",
-                ENSURE_VERIFICATION_RESULT_USED.getDescription(),
-                VULNERABILITY);
+    // The scan tool refuses a package whose dependencies are not locked in Dependencies.toml
+    private static void lockDependencies(Path packagePath) throws IOException {
+        Files.deleteIfExists(packagePath.resolve("Dependencies.toml"));
+        Project project = BuildProject.load(getEnvironmentBuilder(), packagePath);
+        project.currentPackage().getResolution();
+        project.save();
+    }
+
+    private void validateRules(List<Rule> rules, JsonNode rulesArray) {
+        for (CryptoRule rule : CryptoRule.values()) {
+            JsonNode ruleNode = findRuleById(rulesArray, rule.getId());
+            Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
+            Assertions.assertRule(rules, "ballerina/crypto:" + rule.getId(), ruleNode.get("description").asText(),
+                    VULNERABILITY);
+        }
     }
 
     private void validateIssues(CryptoRule rule, List<Issue> issues) {

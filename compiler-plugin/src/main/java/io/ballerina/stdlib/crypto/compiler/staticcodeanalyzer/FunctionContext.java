@@ -36,6 +36,7 @@ import io.ballerina.compiler.syntax.tree.StatementNode;
 import io.ballerina.compiler.syntax.tree.SyntaxKind;
 import io.ballerina.compiler.syntax.tree.VariableDeclarationNode;
 import io.ballerina.projects.Document;
+import io.ballerina.scan.IssueDetails;
 import io.ballerina.scan.Reporter;
 import io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoAnalyzerUtils.VariableBinding;
 import io.ballerina.tools.diagnostics.Location;
@@ -67,6 +68,7 @@ public class FunctionContext {
     private final Reporter reporter;
     private final Document document;
     private final String functionName;
+    private final String functionReference;
     private final Location functionLocation;
     private final boolean resultDiscarded;
     private final Map<String, ExpressionNode> paramExpressions;
@@ -96,8 +98,8 @@ public class FunctionContext {
         Map<String, ExpressionNode> paramExpressions = params.isEmpty() || arguments.isEmpty()
                 ? Map.of() : getParamExpressions(params.get(), arguments);
         return new FunctionContext(semanticModel, reporter, document, functionNameOpt.get(),
-                functionCall.location(), isResultDiscarded(functionCall), paramExpressions,
-                collectVariableBindings(functionCall));
+                ScanToolCompatibility.code(functionCall.functionName()), functionCall.location(),
+                isResultDiscarded(functionCall), paramExpressions, collectVariableBindings(functionCall));
     }
 
     /**
@@ -122,13 +124,14 @@ public class FunctionContext {
 
     // Private constructor to enforce the use of the instance method
     private FunctionContext(SemanticModel semanticModel, Reporter reporter, Document document, String functionName,
-                            Location functionLocation, boolean resultDiscarded,
+                            String functionReference, Location functionLocation, boolean resultDiscarded,
                             Map<String, ExpressionNode> paramExpressions,
                             Map<String, VariableBinding> varExpressions) {
         this.semanticModel = semanticModel;
         this.reporter = reporter;
         this.document = document;
         this.functionName = functionName;
+        this.functionReference = functionReference;
         this.functionLocation = functionLocation;
         this.resultDiscarded = resultDiscarded;
         this.paramExpressions = paramExpressions;
@@ -178,6 +181,28 @@ public class FunctionContext {
      */
     public Location functionLocation() {
         return functionLocation;
+    }
+
+    /**
+     * Report an issue against this call, with a message and a hint that each quote the function as the call names
+     * it, such as {@code crypto:hashMd5}.
+     * <p>
+     * The scan tool sets each only when the function can be quoted; otherwise the issue uses the one of its rule in
+     * {@code rules.json}. A scan tool older than 1.0.0 takes neither, so the issue then uses both of its rule.
+     *
+     * @param ruleId        the rule reporting the issue
+     * @param messageFormat the message, with a {@code %s} for the function
+     * @param hintFormat    the hint, with a {@code %s} for the function
+     */
+    public void reportIssue(int ruleId, String messageFormat, String hintFormat) {
+        if (!ScanToolCompatibility.supportsIssueDetails()) {
+            this.reporter.reportIssue(this.document, this.functionLocation, ruleId);
+            return;
+        }
+        this.reporter.reportIssue(this.document, this.functionLocation, ruleId, IssueDetails.builder()
+                .message(messageFormat, this.functionReference)
+                .hint(hintFormat, this.functionReference)
+                .build());
     }
 
     /**

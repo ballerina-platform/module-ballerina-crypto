@@ -2,321 +2,795 @@
   {
     "location": {
       "filePath": "aes_cbc.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 694,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/aes_cbc.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc.bal"
-  },
-  {
-    "location": {
-      "filePath": "aes_cbc_as_import.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 699,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/aes_cbc_as_import.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc_as_import.bal"
-  },
-  {
-    "location": {
-      "filePath": "aes_ecb.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 694,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/aes_ecb.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb.bal"
-  },
-  {
-    "location": {
-      "filePath": "aes_ecb_as_import.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 699,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/aes_ecb_as_import.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb_as_import.bal"
+    "fileName": "aes_cbc.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc.bal",
+    "message": "Public function `aesCbc` is not `isolated`.",
+    "hint": "Mark function `aesCbc` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f4e2c245b28ec542b41e77953c540eff:1"
+    }
   },
   {
     "location": {
       "filePath": "aes_cbc.bal",
-      "startLine": 30,
-      "endLine": 30,
-      "startColumn": 21,
-      "endColumn": 67,
+      "startLine": 31,
+      "endLine": 31,
+      "startColumn": 22,
+      "endColumn": 68,
       "startOffset": 1203,
-      "length": 46
+      "length": 46,
+      "snippet": "crypto:encryptAesCbc(data, key, initialVector)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/aes_cbc.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc.bal"
+    "fileName": "aes_cbc.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc.bal",
+    "message": "`crypto:encryptAesCbc` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesCbc`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b9c4fb01fab6f577080ae079911d0753:1"
+    }
   },
   {
     "location": {
       "filePath": "aes_cbc_as_import.bal",
-      "startLine": 30,
-      "endLine": 30,
-      "startColumn": 21,
-      "endColumn": 62,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 699,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "aes_cbc_as_import.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc_as_import.bal",
+    "message": "Public function `aesCbcAsImport` is not `isolated`.",
+    "hint": "Mark function `aesCbcAsImport` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6c11fed295258c7ba425737b6eda3eb3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "aes_cbc_as_import.bal",
+      "startLine": 31,
+      "endLine": 31,
+      "startColumn": 22,
+      "endColumn": 63,
       "startOffset": 1216,
-      "length": 41
+      "length": 41,
+      "snippet": "c:encryptAesCbc(data, key, initialVector)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/aes_cbc_as_import.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc_as_import.bal"
+    "fileName": "aes_cbc_as_import.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc_as_import.bal",
+    "message": "`c:encryptAesCbc` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `c:encryptAesCbc`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a6abb0367556352415ad1deb1e58a591:1"
+    }
   },
   {
     "location": {
       "filePath": "aes_ecb.bal",
-      "startLine": 26,
-      "endLine": 26,
-      "startColumn": 21,
-      "endColumn": 52,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 694,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "aes_ecb.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb.bal",
+    "message": "Public function `aesEcb` is not `isolated`.",
+    "hint": "Mark function `aesEcb` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "12677d2cf8844d1335ae03f2b6d2261f:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "aes_ecb.bal",
+      "startLine": 27,
+      "endLine": 27,
+      "startColumn": 22,
+      "endColumn": 53,
       "startOffset": 1012,
-      "length": 31
+      "length": 31,
+      "snippet": "crypto:encryptAesEcb(data, key)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/aes_ecb.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb.bal"
+    "fileName": "aes_ecb.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb.bal",
+    "message": "`crypto:encryptAesEcb` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "da508c24f92454d7630af2815f1b1016:1"
+    }
   },
   {
     "location": {
       "filePath": "aes_ecb_as_import.bal",
-      "startLine": 26,
-      "endLine": 26,
-      "startColumn": 21,
-      "endColumn": 47,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 699,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "aes_ecb_as_import.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb_as_import.bal",
+    "message": "Public function `aesEcbAsImport` is not `isolated`.",
+    "hint": "Mark function `aesEcbAsImport` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "8f973e991da5c7f5c9d25f900399123b:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "aes_ecb_as_import.bal",
+      "startLine": 27,
+      "endLine": 27,
+      "startColumn": 22,
+      "endColumn": 48,
       "startOffset": 1025,
-      "length": 26
+      "length": 26,
+      "snippet": "c:encryptAesEcb(data, key)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/aes_ecb_as_import.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb_as_import.bal"
+    "fileName": "aes_ecb_as_import.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb_as_import.bal",
+    "message": "`c:encryptAesEcb` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `c:encryptAesEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "dfcdf36a0d7b5875c56a9c71f813db1c:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 14,
-      "endColumn": 56,
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 15,
+      "endColumn": 57,
       "startOffset": 854,
-      "length": 42
+      "length": 42,
+      "snippet": "crypto:encryptAesEcb(inputBytes, keyBytes)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptAesEcb` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ea2e1845824773b413f6b36d7eb2ffa3:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 14,
-      "endColumn": 56,
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 15,
+      "endColumn": 57,
       "startOffset": 854,
-      "length": 42
+      "length": 42,
+      "snippet": "crypto:encryptAesEcb(inputBytes, keyBytes)"
     },
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptAesEcb` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesEcb` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "511d4f65d09e853c71513127d145ef4b:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 27,
-      "endLine": 27,
-      "startColumn": 14,
-      "endColumn": 60,
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 15,
+      "endColumn": 61,
       "startOffset": 1003,
-      "length": 46
+      "length": 46,
+      "snippet": "crypto:encryptAesCbc(inputBytes, keyBytes, iv)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptAesCbc` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesCbc`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b75daa4ff063b51c4096dd79e7593863:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 27,
-      "endLine": 27,
-      "startColumn": 14,
-      "endColumn": 60,
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 15,
+      "endColumn": 61,
       "startOffset": 1003,
-      "length": 46
+      "length": 46,
+      "snippet": "crypto:encryptAesCbc(inputBytes, keyBytes, iv)"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
       "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptAesCbc` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesCbc` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "2aaa67fc916cfe4d0c13ef27c4874cbd:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 27,
-      "endLine": 27,
-      "startColumn": 14,
-      "endColumn": 60,
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 15,
+      "endColumn": 61,
       "startOffset": 1003,
-      "length": 46
+      "length": 46,
+      "snippet": "crypto:encryptAesCbc(inputBytes, keyBytes, iv)"
     },
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptAesCbc` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesCbc` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "32f2e07663805f8dc63e82979cd8da04:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 35,
-      "endLine": 35,
-      "startColumn": 14,
-      "endColumn": 71,
-      "startOffset": 1346,
-      "length": 57
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 19,
+      "endColumn": 37,
+      "startOffset": 1142,
+      "length": 18,
+      "snippet": "\"keyStorePassword\""
     },
     "rule": {
-      "id": "ballerina/crypto:1",
-      "numericId": 1,
-      "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "id": "ballerina:13",
+      "numericId": 13,
+      "name": "Secrets should not be hard-coded",
+      "description": "A secret such as a password, API key or token is written in the source as a literal or a constant.",
+      "details": "A secret in source code, whether a literal, a constant, an expression built only from them, a lang library conversion of one (`trim`, `toLowerAscii`, `toUpperAscii`, `toBytes`, `toBase64`, `toBase16`), or the default value of a configurable variable, is exposed to anyone with access to the code or its history. Rotating a compromised secret then requires a code change and a redeploy.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-13",
+      "severity": "HIGH",
+      "tags": [
+        "security",
+        "secrets",
+        "credentials"
+      ],
+      "standards": {
+        "cwe": [
+          798,
+          259
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        "Values computed at run time are not reported, except a lang library conversion of a fixed value, such as `fixedValue.trim()`.",
+        "A password is reported unless it is a placeholder; other secrets, such as API keys and tokens, only when the value looks generated (at least 8 characters, not just words, and random enough).",
+        "Placeholders such as empty values, `${...}` or `{{...}}` references, \"changeme\" or \"xxxxxxxx\" are never reported."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`password` is set to a hard-coded secret.",
+    "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e98807440f54c3735f55f495701318df:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
       "startLine": 36,
       "endLine": 36,
-      "startColumn": 14,
-      "endColumn": 66,
-      "startOffset": 1419,
-      "length": 52
+      "startColumn": 15,
+      "endColumn": 72,
+      "startOffset": 1346,
+      "length": 57,
+      "snippet": "crypto:encryptRsaEcb(inputBytes, publicKey, crypto:PKCS1)"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptRsaEcb` uses PKCS #1 v1.5 padding, which is known to be insecure.",
+    "hint": "Use OAEP padding with `crypto:encryptRsaEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d53c2e9effe8722b2f1d68b6c0d05843:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_cipher_algo.bal",
-      "startLine": 39,
-      "endLine": 39,
-      "startColumn": 14,
-      "endColumn": 57,
-      "startOffset": 1566,
-      "length": 43
+      "startLine": 37,
+      "endLine": 37,
+      "startColumn": 15,
+      "endColumn": 67,
+      "startOffset": 1419,
+      "length": 52,
+      "snippet": "crypto:encryptRsaEcb(inputBytes, publicKey, \"PKCS1\")"
     },
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule1/weak_cipher_algo.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal"
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptRsaEcb` uses PKCS #1 v1.5 padding, which is known to be insecure.",
+    "hint": "Use OAEP padding with `crypto:encryptRsaEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9f94b86dac11b3333967068978438eaa:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "weak_cipher_algo.bal",
+      "startLine": 40,
+      "endLine": 40,
+      "startColumn": 15,
+      "endColumn": 58,
+      "startOffset": 1566,
+      "length": 43,
+      "snippet": "crypto:encryptRsaEcb(inputBytes, publicKey)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:1",
+      "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
+      "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "weak_cipher_algo.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
+    "message": "`crypto:encryptRsaEcb` uses PKCS #1 v1.5 padding, which is known to be insecure.",
+    "hint": "Use OAEP padding with `crypto:encryptRsaEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ed3bd08b8e258f33844bb43a1604b2b8:1"
+    }
   }
 ]

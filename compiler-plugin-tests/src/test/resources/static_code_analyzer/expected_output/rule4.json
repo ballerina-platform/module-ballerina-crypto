@@ -2,102 +2,202 @@
   {
     "location": {
       "filePath": "weak_hash.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 15,
-      "endColumn": 45,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 16,
+      "endColumn": 46,
       "startOffset": 719,
-      "length": 30
+      "length": 30,
+      "snippet": "crypto:hashMd5(data.toBytes())"
     },
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+      "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "hashing",
+        "signature"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          328
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule4/weak_hash.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_hash.bal"
+    "fileName": "weak_hash.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_hash.bal",
+    "message": "`crypto:hashMd5` uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger instead of `crypto:hashMd5`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c11c9f0ddb92729b8c6a9b0c0b90bd30:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_hash.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 15,
-      "endColumn": 46,
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 16,
+      "endColumn": 47,
       "startOffset": 766,
-      "length": 31
+      "length": 31,
+      "snippet": "crypto:hashSha1(data.toBytes())"
     },
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+      "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "hashing",
+        "signature"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          328
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule4/weak_hash.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_hash.bal"
-  },
-  {
-    "location": {
-      "filePath": "weak_signature.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 21,
-      "endColumn": 56,
-      "startOffset": 774,
-      "length": 35
-    },
-    "rule": {
-      "id": "ballerina/crypto:4",
-      "numericId": 4,
-      "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule4/weak_signature.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal"
+    "fileName": "weak_hash.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_hash.bal",
+    "message": "`crypto:hashSha1` uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger instead of `crypto:hashSha1`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "33f84f0cdc68159f0a51911959039051:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_signature.bal",
       "startLine": 20,
       "endLine": 20,
-      "startColumn": 21,
+      "startColumn": 22,
       "endColumn": 57,
-      "startOffset": 832,
-      "length": 36
+      "startOffset": 774,
+      "length": 35,
+      "snippet": "crypto:signRsaMd5(data, privateKey)"
     },
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+      "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "hashing",
+        "signature"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          328
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule4/weak_signature.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal"
+    "fileName": "weak_signature.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
+    "message": "`crypto:signRsaMd5` uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger instead of `crypto:signRsaMd5`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0db1b06b4cde85879f1322af95e8b199:1"
+    }
   },
   {
     "location": {
       "filePath": "weak_signature.bal",
-      "startLine": 24,
-      "endLine": 24,
-      "startColumn": 29,
-      "endColumn": 85,
-      "startOffset": 1004,
-      "length": 56
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 22,
+      "endColumn": 58,
+      "startOffset": 832,
+      "length": 36,
+      "snippet": "crypto:signRsaSha1(data, privateKey)"
     },
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+      "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "hashing",
+        "signature"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          328
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule4/weak_signature.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal"
+    "fileName": "weak_signature.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
+    "message": "`crypto:signRsaSha1` uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger instead of `crypto:signRsaSha1`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6cd239a41c6c1e59301cb8a3991fbcc5:1"
+    }
   },
   {
     "location": {
@@ -105,18 +205,98 @@
       "startLine": 25,
       "endLine": 25,
       "startColumn": 30,
-      "endColumn": 87,
-      "startOffset": 1092,
-      "length": 57
+      "endColumn": 86,
+      "startOffset": 1004,
+      "length": 56,
+      "snippet": "crypto:verifyRsaMd5Signature(data, signature, publicKey)"
     },
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+      "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "hashing",
+        "signature"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          328
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule4/weak_signature.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal"
+    "fileName": "weak_signature.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
+    "message": "`crypto:verifyRsaMd5Signature` uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger instead of `crypto:verifyRsaMd5Signature`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6d1ddcdc8a6a372bac0f2d69212104c0:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "weak_signature.bal",
+      "startLine": 26,
+      "endLine": 26,
+      "startColumn": 31,
+      "endColumn": 88,
+      "startOffset": 1092,
+      "length": 57,
+      "snippet": "crypto:verifyRsaSha1Signature(data, signature, publicKey)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:4",
+      "numericId": 4,
+      "name": "Weak hashing and signature algorithms should not be used",
+      "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+      "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "hashing",
+        "signature"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          328
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "weak_signature.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
+    "message": "`crypto:verifyRsaSha1Signature` uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger instead of `crypto:verifyRsaSha1Signature`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b06c77e16c62ea2501baa415ed4ce4c3:1"
+    }
   }
 ]

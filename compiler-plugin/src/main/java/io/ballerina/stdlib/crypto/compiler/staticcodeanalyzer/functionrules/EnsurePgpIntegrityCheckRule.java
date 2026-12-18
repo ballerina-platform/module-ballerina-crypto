@@ -37,6 +37,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class EnsurePgpIntegrityCheckRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` disables the integrity check of the PGP message.";
+    private static final String HINT =
+            "Leave `withIntegrityCheck` of `%s` at its default of `true`.";
+
     private static final String WITH_INTEGRITY_CHECK_FIELD = "withIntegrityCheck";
 
     @Override
@@ -47,7 +52,7 @@ public class EnsurePgpIntegrityCheckRule implements CryptoFunctionRule {
                 .filter(value -> !value)
                 .isPresent();
         if (disabled) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 

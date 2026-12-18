@@ -112,15 +112,15 @@ The conforming implementation of the specification is released and included in t
 11. [Utilities](#11-utilities)
     - 11.1. [Constant-Time Comparison](#111-constant-time-comparison)
 12. [Static Code Rules](#12-static-code-rules)
-    - 12.1 [Avoid using insecure cipher modes or padding schemes](#121-avoid-using-insecure-cipher-modes-or-padding-schemes)
-    - 12.2 [Avoid using fast hashing algorithms](#122-avoid-using-fast-hashing-algorithms)
-    - 12.3 [Avoid hard-coded initialization vectors](#123-avoid-hard-coded-initialization-vectors)
-    - 12.4 [Avoid using weak hashing and signature algorithms](#124-avoid-using-weak-hashing-and-signature-algorithms)
-    - 12.5 [Avoid hard-coded key material](#125-avoid-hard-coded-key-material)
-    - 12.6 [Avoid using weak symmetric algorithms for PGP encryption](#126-avoid-using-weak-symmetric-algorithms-for-pgp-encryption)
-    - 12.7 [Avoid disabling integrity protection for PGP encryption](#127-avoid-disabling-integrity-protection-for-pgp-encryption)
-    - 12.8 [Avoid using short authentication tags for AES-GCM encryption](#128-avoid-using-short-authentication-tags-for-aes-gcm-encryption)
-    - 12.9 [Avoid discarding the result of a verification](#129-avoid-discarding-the-result-of-a-verification)
+    - 12.1 [Insecure cipher modes and padding schemes should not be used](#121-insecure-cipher-modes-and-padding-schemes-should-not-be-used)
+    - 12.2 [Password hashes should not be computed with a low work factor](#122-password-hashes-should-not-be-computed-with-a-low-work-factor)
+    - 12.3 [Initialization vectors should not be hard-coded](#123-initialization-vectors-should-not-be-hard-coded)
+    - 12.4 [Weak hashing and signature algorithms should not be used](#124-weak-hashing-and-signature-algorithms-should-not-be-used)
+    - 12.5 [Key material should not be hard-coded](#125-key-material-should-not-be-hard-coded)
+    - 12.6 [Weak symmetric algorithms should not be used for PGP encryption](#126-weak-symmetric-algorithms-should-not-be-used-for-pgp-encryption)
+    - 12.7 [Integrity protection should not be disabled for PGP encryption](#127-integrity-protection-should-not-be-disabled-for-pgp-encryption)
+    - 12.8 [Short authentication tags should not be used for AES-GCM encryption](#128-short-authentication-tags-should-not-be-used-for-aes-gcm-encryption)
+    - 12.9 [Verification results should not be discarded](#129-verification-results-should-not-be-discarded)
 
 ## 1. Overview
 
@@ -1311,17 +1311,17 @@ The following static code rules are applied to the Crypto module.
 
 | Id                 | Kind          | Description                                                                                                       |
 |--------------------|---------------|-------------------------------------------------------------------------------------------------------------------|
-| ballerina/crypto:1 | VULNERABILITY | [Avoid using insecure cipher modes or padding schemes](#121-avoid-using-insecure-cipher-modes-or-padding-schemes) |
-| ballerina/crypto:2 | VULNERABILITY | [Avoid using fast hashing algorithms](#122-avoid-using-fast-hashing-algorithms)                                   |
-| ballerina/crypto:3 | VULNERABILITY | [Avoid hard-coded initialization vectors](#123-avoid-hard-coded-initialization-vectors)|
-| ballerina/crypto:4 | VULNERABILITY | [Avoid using weak hashing and signature algorithms](#124-avoid-using-weak-hashing-and-signature-algorithms) |
-| ballerina/crypto:5 | VULNERABILITY | [Avoid hard-coded key material](#125-avoid-hard-coded-key-material) |
-| ballerina/crypto:6 | VULNERABILITY | [Avoid using weak symmetric algorithms for PGP encryption](#126-avoid-using-weak-symmetric-algorithms-for-pgp-encryption) |
-| ballerina/crypto:7 | VULNERABILITY | [Avoid disabling integrity protection for PGP encryption](#127-avoid-disabling-integrity-protection-for-pgp-encryption) |
-| ballerina/crypto:8 | VULNERABILITY | [Avoid using short authentication tags for AES-GCM encryption](#128-avoid-using-short-authentication-tags-for-aes-gcm-encryption) |
-| ballerina/crypto:9 | VULNERABILITY | [Avoid discarding the result of a verification](#129-avoid-discarding-the-result-of-a-verification) |
+| ballerina/crypto:1 | VULNERABILITY | [Insecure cipher modes and padding schemes should not be used](#121-insecure-cipher-modes-and-padding-schemes-should-not-be-used) |
+| ballerina/crypto:2 | VULNERABILITY | [Password hashes should not be computed with a low work factor](#122-password-hashes-should-not-be-computed-with-a-low-work-factor)                                   |
+| ballerina/crypto:3 | VULNERABILITY | [Initialization vectors should not be hard-coded](#123-initialization-vectors-should-not-be-hard-coded)|
+| ballerina/crypto:4 | VULNERABILITY | [Weak hashing and signature algorithms should not be used](#124-weak-hashing-and-signature-algorithms-should-not-be-used) |
+| ballerina/crypto:5 | VULNERABILITY | [Key material should not be hard-coded](#125-key-material-should-not-be-hard-coded) |
+| ballerina/crypto:6 | VULNERABILITY | [Weak symmetric algorithms should not be used for PGP encryption](#126-weak-symmetric-algorithms-should-not-be-used-for-pgp-encryption) |
+| ballerina/crypto:7 | VULNERABILITY | [Integrity protection should not be disabled for PGP encryption](#127-integrity-protection-should-not-be-disabled-for-pgp-encryption) |
+| ballerina/crypto:8 | VULNERABILITY | [Short authentication tags should not be used for AES-GCM encryption](#128-short-authentication-tags-should-not-be-used-for-aes-gcm-encryption) |
+| ballerina/crypto:9 | VULNERABILITY | [Verification results should not be discarded](#129-verification-results-should-not-be-discarded) |
 
-### 12.1. Avoid using insecure cipher modes or padding schemes
+### 12.1. Insecure cipher modes and padding schemes should not be used
 
 Using weak or outdated encryption modes and padding schemes can compromise the security of encrypted data, even when strong algorithms are used.
 
@@ -1415,7 +1415,7 @@ OAEP such as OAEPwithMD5andMGF1, OAEPWithSHA1AndMGF1, OAEPWithSHA256AndMGF1, OAE
 - CWE - [CWE-780 - Use of RSA Algorithm without OAEP](https://cwe.mitre.org/data/definitions/780)
 - [CERT, MSC61-J.](https://wiki.sei.cmu.edu/confluence/x/hDdGBQ) - Do not use insecure or weak cryptographic algorithms
 
-### 12.2. Avoid using fast hashing algorithms
+### 12.2. Password hashes should not be computed with a low work factor
 
 Storing passwords in plaintext or using fast hashing algorithms creates significant security vulnerabilities. If an attacker gains access to your database, plaintext passwords are immediately compromised. Similarly, passwords hashed with fast algorithms (like MD5, SHA-1, or SHA-256 without sufficient iterations) can be rapidly cracked using modern hardware.
 
@@ -1555,7 +1555,7 @@ public function hashPassword() returns error? {
 - CWE - [CWE-916 - Use of Password Hash With Insufficient Computational Effort](https://cwe.mitre.org/data/definitions/916)
 - STIG Viewer - [Application Security and Development: V-222542](https://stigviewer.com/stigs/application_security_and_development/2024-12-06/finding/V-222542) - The application must only store cryptographic representations of passwords.
 
-### 12.3. Avoid hard-coded initialization vectors
+### 12.3. Initialization vectors should not be hard-coded
 
 This rule reports an AES-CBC or AES-GCM encryption operation (`crypto:encryptAesCbc` or `crypto:encryptAesGcm`) whose initialization vector (IV) is hard-coded, such as a byte array literal or a string literal or constant converted with `toBytes()`. A hard-coded IV is likely to be reused across encryptions with the same key, which weakens or breaks the security guarantees of these modes.
 
@@ -1664,7 +1664,7 @@ public function encryptMessage(string message) returns [byte[], byte[16]]|error 
 - [NIST, SP-800-38A](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf) - Recommendation for Block Cipher Modes of Operation
 - [NIST, SP-800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf) - Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC
 
-### 12.4. Avoid using weak hashing and signature algorithms
+### 12.4. Weak hashing and signature algorithms should not be used
 
 MD5 and SHA-1 are broken for any purpose that depends on collision resistance. This rule reports `crypto:hashMd5`, `crypto:hashSha1`, `crypto:signRsaMd5`, `crypto:signRsaSha1`, `crypto:verifyRsaMd5Signature` and `crypto:verifyRsaSha1Signature`.
 
@@ -1709,7 +1709,7 @@ byte[] signature = check crypto:signRsaSha256("payload".toBytes(), privateKey);
 - [CWE-328: Use of Weak Hash](https://cwe.mitre.org/data/definitions/328.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 12.5. Avoid hard-coded key material
+### 12.5. Key material should not be hard-coded
 
 A key written into the source is shared with everyone who can read the source.
 
@@ -1756,7 +1756,7 @@ byte[] mac = check crypto:hmacSha256("payload".toBytes(), key);
 - [CWE-798: Use of Hard-coded Credentials](https://cwe.mitre.org/data/definitions/798.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 12.6. Avoid using weak symmetric algorithms for PGP encryption
+### 12.6. Weak symmetric algorithms should not be used for PGP encryption
 
 The PGP symmetric algorithm decides the strength of the encryption, and `NULL` disables it.
 
@@ -1800,7 +1800,7 @@ byte[] encrypted = check crypto:encryptPgp("payload".toBytes(), "public_key.asc"
 - [CWE-327: Use of a Broken or Risky Cryptographic Algorithm](https://cwe.mitre.org/data/definitions/327.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 12.7. Avoid disabling integrity protection for PGP encryption
+### 12.7. Integrity protection should not be disabled for PGP encryption
 
 Without the modification detection code, tampering with the ciphertext is undetectable.
 
@@ -1845,7 +1845,7 @@ byte[] encrypted = check crypto:encryptPgp("payload".toBytes(), "public_key.asc"
 - [CWE-354: Improper Validation of Integrity Check Value](https://cwe.mitre.org/data/definitions/354.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 12.8. Avoid using short authentication tags for AES-GCM encryption
+### 12.8. Short authentication tags should not be used for AES-GCM encryption
 
 A short GCM tag can be forged, which removes the authentication the mode provides.
 
@@ -1887,7 +1887,7 @@ byte[] encrypted = check crypto:encryptAesGcm("payload".toBytes(), key, iv, cryp
 - [CWE-327: Use of a Broken or Risky Cryptographic Algorithm](https://cwe.mitre.org/data/definitions/327.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 12.9. Avoid discarding the result of a verification
+### 12.9. Verification results should not be discarded
 
 A verification whose result is thrown away has not verified anything. This rule covers the `verify*Signature` functions, the password hash verification functions `crypto:verifyBcrypt`, `crypto:verifyArgon2` and `crypto:verifyPbkdf2`, and `crypto:equalConstantTime`.
 

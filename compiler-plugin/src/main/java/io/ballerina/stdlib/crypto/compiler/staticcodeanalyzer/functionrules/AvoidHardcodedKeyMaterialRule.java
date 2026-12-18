@@ -42,6 +42,12 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidHardcodedKeyMaterialRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` uses key material that is hard-coded in the source.";
+    private static final String HINT =
+            "Declare the key passed to `%s` as a configurable variable supplied at deployment, or read it from a "
+                + "key store.";
+
     private static final String KEY_PARAM = "key";
     private static final String PASSPHRASE_PARAM = "passphrase";
 
@@ -70,7 +76,7 @@ public class AvoidHardcodedKeyMaterialRule implements CryptoFunctionRule {
         // Non-final module variables and configurables are left unresolved, as is any variable written to in a
         // nested block or element by element, so a key filled at run time is not reported.
         if (keyExpression.isPresent() && isByteArrayLiteral(keyExpression.get(), context, context::resolveStable)) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 
