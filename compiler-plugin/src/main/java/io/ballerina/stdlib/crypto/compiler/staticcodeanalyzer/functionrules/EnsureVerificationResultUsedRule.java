@@ -34,6 +34,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class EnsureVerificationResultUsedRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "The result of `%s` is discarded, so the verification establishes nothing.";
+    private static final String HINT =
+            "Bind the result of `%s` and act on it.";
+
     private static final Set<String> VERIFY_FUNCTIONS = Set.of(
             "verifyRsaMd5Signature",
             "verifyRsaSha1Signature",
@@ -52,7 +57,7 @@ public class EnsureVerificationResultUsedRule implements CryptoFunctionRule {
     @Override
     public void analyze(FunctionContext context) {
         if (context.isResultDiscarded()) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 

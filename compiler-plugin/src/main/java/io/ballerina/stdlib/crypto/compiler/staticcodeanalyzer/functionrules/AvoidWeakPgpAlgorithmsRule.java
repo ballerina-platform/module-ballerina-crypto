@@ -44,6 +44,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidWeakPgpAlgorithmsRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` uses a weak symmetric key algorithm, or no encryption.";
+    private static final String HINT =
+            "Use AES-256 as the symmetric key algorithm of `%s`, or leave it unset to take the library default.";
+
     private static final String SYMMETRIC_KEY_ALGORITHM_FIELD = "symmetricKeyAlgorithm";
 
     // NULL, IDEA, TRIPLE_DES, CAST5, BLOWFISH, SAFER, DES
@@ -54,7 +59,7 @@ public class AvoidWeakPgpAlgorithmsRule implements CryptoFunctionRule {
         Optional<String> algorithm = getIncludedRecordField(context, PGP_OPTIONS_PARAM, SYMMETRIC_KEY_ALGORITHM_FIELD)
                 .flatMap(expr -> getStringValue(expr, context.semanticModel()));
         if (algorithm.isPresent() && WEAK_ALGORITHM_VALUES.contains(algorithm.get())) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 
