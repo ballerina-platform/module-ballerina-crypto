@@ -13,7 +13,7 @@
     "rule": {
       "id": "ballerina/crypto:6",
       "numericId": 6,
-      "name": "Avoid using weak symmetric algorithms for PGP encryption",
+      "name": "Weak symmetric algorithms should not be used for PGP encryption",
       "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
       "details": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",
@@ -61,7 +61,7 @@
     "rule": {
       "id": "ballerina/crypto:6",
       "numericId": 6,
-      "name": "Avoid using weak symmetric algorithms for PGP encryption",
+      "name": "Weak symmetric algorithms should not be used for PGP encryption",
       "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
       "details": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",
@@ -109,7 +109,7 @@
     "rule": {
       "id": "ballerina/crypto:6",
       "numericId": 6,
-      "name": "Avoid using weak symmetric algorithms for PGP encryption",
+      "name": "Weak symmetric algorithms should not be used for PGP encryption",
       "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
       "details": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",
@@ -157,7 +157,7 @@
     "rule": {
       "id": "ballerina/crypto:6",
       "numericId": 6,
-      "name": "Avoid using weak symmetric algorithms for PGP encryption",
+      "name": "Weak symmetric algorithms should not be used for PGP encryption",
       "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
       "details": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",
@@ -205,7 +205,7 @@
     "rule": {
       "id": "ballerina/crypto:6",
       "numericId": 6,
-      "name": "Avoid using weak symmetric algorithms for PGP encryption",
+      "name": "Weak symmetric algorithms should not be used for PGP encryption",
       "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
       "details": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",
@@ -253,7 +253,7 @@
     "rule": {
       "id": "ballerina/crypto:6",
       "numericId": 6,
-      "name": "Avoid using weak symmetric algorithms for PGP encryption",
+      "name": "Weak symmetric algorithms should not be used for PGP encryption",
       "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
       "details": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",

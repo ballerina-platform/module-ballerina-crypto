@@ -13,7 +13,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -62,7 +62,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -111,7 +111,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -160,7 +160,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -264,7 +264,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -313,7 +313,7 @@
     "rule": {
       "id": "ballerina/crypto:1",
       "numericId": 1,
-      "name": "Avoid using insecure cipher modes or padding schemes",
+      "name": "Insecure cipher modes and padding schemes should not be used",
       "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
       "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
@@ -362,7 +362,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -411,7 +411,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -460,7 +460,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -509,7 +509,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -558,7 +558,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -607,7 +607,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
@@ -656,7 +656,7 @@
     "rule": {
       "id": "ballerina/crypto:5",
       "numericId": 5,
-      "name": "Avoid hard-coded key material",
+      "name": "Key material should not be hard-coded",
       "description": "A cryptographic operation uses key material that is hard-coded in the source.",
       "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",

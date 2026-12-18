@@ -13,7 +13,7 @@
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
-      "name": "Avoid using weak hashing and signature algorithms",
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
       "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
@@ -63,7 +63,7 @@
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
-      "name": "Avoid using weak hashing and signature algorithms",
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
       "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
@@ -113,7 +113,7 @@
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
-      "name": "Avoid using weak hashing and signature algorithms",
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
       "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
@@ -163,7 +163,7 @@
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
-      "name": "Avoid using weak hashing and signature algorithms",
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
       "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
@@ -213,7 +213,7 @@
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
-      "name": "Avoid using weak hashing and signature algorithms",
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
       "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
@@ -263,7 +263,7 @@
     "rule": {
       "id": "ballerina/crypto:4",
       "numericId": 4,
-      "name": "Avoid using weak hashing and signature algorithms",
+      "name": "Weak hashing and signature algorithms should not be used",
       "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
       "details": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",

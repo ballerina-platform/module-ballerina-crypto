@@ -216,7 +216,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -320,7 +320,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -424,7 +424,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -528,7 +528,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -725,7 +725,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -812,7 +812,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -899,7 +899,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -986,7 +986,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1073,7 +1073,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1160,7 +1160,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1247,7 +1247,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1334,7 +1334,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1421,7 +1421,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1508,7 +1508,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1595,7 +1595,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1682,7 +1682,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1769,7 +1769,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1856,7 +1856,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -1960,7 +1960,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2064,7 +2064,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2168,7 +2168,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2492,7 +2492,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2596,7 +2596,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2700,7 +2700,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2842,7 +2842,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -2929,7 +2929,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -3016,7 +3016,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -3103,7 +3103,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -3190,7 +3190,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
@@ -3277,7 +3277,7 @@
     "rule": {
       "id": "ballerina/crypto:2",
       "numericId": 2,
-      "name": "Avoid using fast hashing algorithms",
+      "name": "Password hashes should not be computed with a low work factor",
       "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
       "details": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
