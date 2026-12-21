@@ -35,6 +35,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidFastHashAlgorithmsRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` is configured with a work factor too low to resist brute-force attacks.";
+    private static final String HINT =
+            "Raise the work factor of `%s` to the recommended minimum.";
+
     public static final String HASH_BCRYPT = "hashBcrypt";
     public static final String HASH_ARGON2 = "hashArgon2";
     public static final String HASH_PBKDF2 = "hashPbkdf2";
@@ -58,7 +63,7 @@ public class AvoidFastHashAlgorithmsRule implements CryptoFunctionRule {
     public void analyze(FunctionContext context) {
         if (isBCryptWithLowWorkFactor(context) || isArgon2WithWeakParams(context)
                 || isPBKDF2WithLowIterations(context)) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 

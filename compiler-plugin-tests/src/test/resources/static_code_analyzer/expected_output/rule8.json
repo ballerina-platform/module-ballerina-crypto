@@ -2,141 +2,337 @@
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 25,
-      "endLine": 25,
-      "startColumn": 21,
-      "endColumn": 70,
+      "startLine": 26,
+      "endLine": 26,
+      "startColumn": 22,
+      "endColumn": 71,
       "startOffset": 861,
-      "length": 49
+      "length": 49,
+      "snippet": "crypto:encryptAesGcm(data, key, iv, tagSize = 32)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "50cc849335d75ba9050e2f5b31032300:1"
+    }
   },
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 29,
-      "endLine": 29,
-      "startColumn": 21,
-      "endColumn": 77,
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 78,
       "startOffset": 1015,
-      "length": 56
+      "length": 56,
+      "snippet": "crypto:encryptAesGcm(data, key, iv, tagSize = SHORT_TAG)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0ff7ac3cc287bc03842b8f5eda79977a:1"
+    }
   },
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 33,
-      "endLine": 33,
-      "startColumn": 21,
-      "endColumn": 70,
+      "startLine": 34,
+      "endLine": 34,
+      "startColumn": 22,
+      "endColumn": 71,
       "startOffset": 1177,
-      "length": 49
+      "length": 49,
+      "snippet": "crypto:decryptAesGcm(data, key, iv, tagSize = 32)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:decryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:decryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d3ea49485692bb06e1c57ffdf08d7428:1"
+    }
   },
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 37,
-      "endLine": 37,
-      "startColumn": 21,
-      "endColumn": 72,
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 22,
+      "endColumn": 73,
       "startOffset": 1333,
-      "length": 51
+      "length": 51,
+      "snippet": "crypto:encryptAesGcm(data, key, iv, tagSize = 0x20)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "4dad7c1637331fb60168a05cec603c05:1"
+    }
   },
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 42,
-      "endLine": 42,
-      "startColumn": 21,
-      "endColumn": 75,
+      "startLine": 43,
+      "endLine": 43,
+      "startColumn": 22,
+      "endColumn": 76,
       "startOffset": 1518,
-      "length": 54
+      "length": 54,
+      "snippet": "crypto:encryptAesGcm(data, key, iv, tagSize = tagSize)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d6de96d679a7495f630e5a9f6394390d:1"
+    }
   },
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 46,
-      "endLine": 46,
-      "startColumn": 26,
-      "endColumn": 75,
+      "startLine": 47,
+      "endLine": 47,
+      "startColumn": 27,
+      "endColumn": 76,
       "startOffset": 1686,
-      "length": 49
+      "length": 49,
+      "snippet": "crypto:encryptAesGcm(data, key, iv, tagSize = 32)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fe44a0c991c8c1443ad660ea8b31fa03:1"
+    }
   },
   {
     "location": {
       "filePath": "short_tag.bal",
-      "startLine": 50,
-      "endLine": 50,
-      "startColumn": 16,
-      "endColumn": 65,
+      "startLine": 51,
+      "endLine": 51,
+      "startColumn": 17,
+      "endColumn": 66,
       "startOffset": 1843,
-      "length": 49
+      "length": 49,
+      "snippet": "crypto:encryptAesGcm(data, key, iv, tagSize = 32)"
     },
     "rule": {
       "id": "ballerina/crypto:8",
       "numericId": 8,
+      "name": "Short authentication tags should not be used for AES-GCM encryption",
       "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+      "details": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+      "severity": "MEDIUM",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "rule8/short_tag.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal"
+    "fileName": "short_tag.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
+    "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9ff4414f9bf45098a1057b0632c56127:1"
+    }
   }
 ]

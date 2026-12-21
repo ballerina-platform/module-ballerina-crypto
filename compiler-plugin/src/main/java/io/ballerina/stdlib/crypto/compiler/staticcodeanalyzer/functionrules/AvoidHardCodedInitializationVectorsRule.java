@@ -32,6 +32,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidHardCodedInitializationVectorsRule implements CryptoFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` uses a hard-coded initialization vector.";
+    private static final String HINT =
+            "Generate a fresh, random initialization vector for every `%s` call.";
+
     public static final String ENCRYPT_AES_CBC = "encryptAesCbc";
     public static final String ENCRYPT_AES_GCM = "encryptAesGcm";
     public static final String INITIALIZATION_VECTOR = "iv";
@@ -46,7 +51,7 @@ public class AvoidHardCodedInitializationVectorsRule implements CryptoFunctionRu
         }
 
         if (isByteArrayLiteral(paramExpression.get(), context, context::resolve)) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+            context.reportIssue(getRuleId(), MESSAGE, HINT);
         }
     }
 
