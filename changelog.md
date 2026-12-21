@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - [Add a message, a hint and metadata to each static code analysis rule, and name the code of each issue with scan tool 1.0.0 or later](https://github.com/ballerina-platform/module-ballerina-crypto/pull/662)
 
 ### Fixed
+- [Accept ML-DSA-65 and ML-KEM-768 keys loaded by the JDK's own post-quantum providers, by converting them to Bouncy Castle keys, as on newer JDK 21 updates](https://github.com/ballerina-platform/module-ballerina-crypto/pull/644)
 - [Reject AES-GCM tag sizes below 96 bits with the invalid tag size error, as the JCE implementation never supported them](https://github.com/ballerina-platform/module-ballerina-crypto/pull/641)
 
 ## [2.11.0] - 2026-04-07
