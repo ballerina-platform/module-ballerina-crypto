@@ -1,0 +1,302 @@
+[
+  {
+    "location": {
+      "filePath": "discarded_password_verification.bal",
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 23,
+      "endColumn": 64,
+      "startOffset": 769,
+      "length": 41,
+      "snippet": "crypto:verifyBcrypt(password, storedHash)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:9",
+      "numericId": 9,
+      "name": "Verification results should not be discarded",
+      "description": "The result of a signature, password hash or MAC verification is discarded.",
+      "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "signature",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          252
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule9/discarded_password_verification.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule9/discarded_password_verification.bal",
+    "message": "The result of `crypto:verifyBcrypt` is discarded, so the verification establishes nothing.",
+    "hint": "Bind the result of `crypto:verifyBcrypt` and act on it.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "3bb11e05749522814f8c97159bd21784:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "discarded_password_verification.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 15,
+      "endColumn": 56,
+      "startOffset": 907,
+      "length": 41,
+      "snippet": "crypto:verifyArgon2(password, storedHash)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:9",
+      "numericId": 9,
+      "name": "Verification results should not be discarded",
+      "description": "The result of a signature, password hash or MAC verification is discarded.",
+      "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "signature",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          252
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule9/discarded_password_verification.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule9/discarded_password_verification.bal",
+    "message": "The result of `crypto:verifyArgon2` is discarded, so the verification establishes nothing.",
+    "hint": "Bind the result of `crypto:verifyArgon2` and act on it.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "35d4e0b4d9a04ca1e6330f1198b3b5b4:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "discarded_password_verification.bal",
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 23,
+      "endColumn": 64,
+      "startOffset": 1053,
+      "length": 41,
+      "snippet": "crypto:verifyPbkdf2(password, storedHash)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:9",
+      "numericId": 9,
+      "name": "Verification results should not be discarded",
+      "description": "The result of a signature, password hash or MAC verification is discarded.",
+      "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "signature",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          252
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule9/discarded_password_verification.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule9/discarded_password_verification.bal",
+    "message": "The result of `crypto:verifyPbkdf2` is discarded, so the verification establishes nothing.",
+    "hint": "Bind the result of `crypto:verifyPbkdf2` and act on it.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b16f450a80fea7f5386fc13f32d89ed5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "discarded_password_verification.bal",
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 17,
+      "endColumn": 67,
+      "startOffset": 1198,
+      "length": 50,
+      "snippet": "crypto:equalConstantTime(computedMac, receivedMac)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:9",
+      "numericId": 9,
+      "name": "Verification results should not be discarded",
+      "description": "The result of a signature, password hash or MAC verification is discarded.",
+      "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "signature",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          252
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule9/discarded_password_verification.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule9/discarded_password_verification.bal",
+    "message": "The result of `crypto:equalConstantTime` is discarded, so the verification establishes nothing.",
+    "hint": "Bind the result of `crypto:equalConstantTime` and act on it.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "993679448b6b458c2a9c8ab214ea2507:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "discarded_verification.bal",
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 23,
+      "endColumn": 82,
+      "startOffset": 799,
+      "length": 59,
+      "snippet": "crypto:verifyRsaSha256Signature(data, signature, publicKey)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:9",
+      "numericId": 9,
+      "name": "Verification results should not be discarded",
+      "description": "The result of a signature, password hash or MAC verification is discarded.",
+      "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "signature",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          252
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule9/discarded_verification.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule9/discarded_verification.bal",
+    "message": "The result of `crypto:verifyRsaSha256Signature` is discarded, so the verification establishes nothing.",
+    "hint": "Bind the result of `crypto:verifyRsaSha256Signature` and act on it.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "5fd3253697e60ac5dd2518c35262e5b9:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "discarded_verification.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 15,
+      "endColumn": 74,
+      "startOffset": 984,
+      "length": 59,
+      "snippet": "crypto:verifyRsaSha512Signature(data, signature, publicKey)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:9",
+      "numericId": 9,
+      "name": "Verification results should not be discarded",
+      "description": "The result of a signature, password hash or MAC verification is discarded.",
+      "details": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "signature",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          252
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule9/discarded_verification.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule9/discarded_verification.bal",
+    "message": "The result of `crypto:verifyRsaSha512Signature` is discarded, so the verification establishes nothing.",
+    "hint": "Bind the result of `crypto:verifyRsaSha512Signature` and act on it.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e10dbf79cbcfd40e65003f6271f67df0:1"
+    }
+  }
+]

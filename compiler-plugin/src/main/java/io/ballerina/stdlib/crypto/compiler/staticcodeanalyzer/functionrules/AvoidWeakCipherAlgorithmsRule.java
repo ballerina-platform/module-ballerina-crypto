@@ -32,6 +32,11 @@ import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoRule.
  */
 public class AvoidWeakCipherAlgorithmsRule implements CryptoFunctionRule {
 
+    private static final String AES_MESSAGE = "`%s` uses a cipher mode that is known to be insecure.";
+    private static final String AES_HINT = "Use AES-GCM, an authenticated mode, instead of `%s`.";
+    private static final String RSA_MESSAGE = "`%s` uses PKCS #1 v1.5 padding, which is known to be insecure.";
+    private static final String RSA_HINT = "Use OAEP padding with `%s`.";
+
     public static final String ENCRYPT_AES_ECB = "encryptAesEcb";
     public static final String ENCRYPT_AES_CBC = "encryptAesCbc";
     public static final String ENCRYPT_RSA_ECB = "encryptRsaEcb";
@@ -41,9 +46,10 @@ public class AvoidWeakCipherAlgorithmsRule implements CryptoFunctionRule {
     @Override
     public void analyze(FunctionContext context) {
         String functionName = context.functionName();
-        if (functionName.equals(ENCRYPT_AES_CBC) || functionName.equals(ENCRYPT_AES_ECB)
-                || (functionName.equals(ENCRYPT_RSA_ECB) && isRsbEcbWithPKCS1Padding(context))) {
-            context.reporter().reportIssue(context.document(), context.functionLocation(), getRuleId());
+        if (functionName.equals(ENCRYPT_AES_CBC) || functionName.equals(ENCRYPT_AES_ECB)) {
+            context.reportIssue(getRuleId(), AES_MESSAGE, AES_HINT);
+        } else if (functionName.equals(ENCRYPT_RSA_ECB) && isRsbEcbWithPKCS1Padding(context)) {
+            context.reportIssue(getRuleId(), RSA_MESSAGE, RSA_HINT);
         }
     }
 

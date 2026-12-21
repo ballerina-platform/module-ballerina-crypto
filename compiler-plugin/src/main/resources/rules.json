@@ -2,16 +2,526 @@
   {
     "id": 1,
     "kind": "VULNERABILITY",
-    "description": "Avoid using insecure cipher modes or padding schemes"
+    "severity": "HIGH",
+    "name": "Insecure cipher modes and padding schemes should not be used",
+    "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+    "fullDescription": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+    "message": "The encryption uses a cipher mode or padding scheme that is known to be insecure.",
+    "hint": "Use an authenticated mode such as GCM, and OAEP padding for RSA.",
+    "remediationEffort": "MEDIUM",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+    "tags": [
+      "crypto",
+      "cipher"
+    ],
+    "standards": {
+      "cwe": [
+        327,
+        780
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "description": "AES: ECB mode encrypts identical plaintext blocks to identical ciphertext blocks, which reveals patterns in the data.",
+          "code": "import ballerina/crypto;\n\nbyte[] cipherText = check crypto:encryptAesEcb(data, key); // Noncompliant\n"
+        },
+        {
+          "description": "AES: CBC mode does not authenticate the ciphertext, so it is open to padding oracle attacks unless an integrity check is added.",
+          "code": "import ballerina/crypto;\n\nbyte[] cipherText = check crypto:encryptAesCbc(data, key, initialVector); // Noncompliant\n"
+        },
+        {
+          "description": "RSA: `PKCS1v1.5` padding is open to padding oracle attacks.",
+          "code": "import ballerina/crypto;\n\n// Default padding is PKCS1\nbyte[] cipherText = check crypto:encryptRsaEcb(data, publicKey); // Noncompliant\n\ncipherText = check crypto:encryptRsaEcb(data, publicKey, crypto:PKCS1); // Noncompliant\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "AES: use GCM mode, which authenticates the ciphertext as well as encrypting it.",
+          "code": "import ballerina/crypto;\n\nbyte[] cipherText = check crypto:encryptAesGcm(data, key, initialVector);\n"
+        },
+        {
+          "description": "RSA: use `OAEP` padding with a SHA-2 digest, such as `OAEPWithSHA256AndMGF1`, `OAEPwithSHA384andMGF1` or `OAEPwithSHA512andMGF1`, rather than `OAEPwithMD5andMGF1` or `OAEPWithSHA1AndMGF1`.",
+          "code": "import ballerina/crypto;\n\nbyte[] cipherText = check crypto:encryptRsaEcb(data, publicKey, crypto:OAEPWithSHA256AndMGF1);\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.9.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
   },
   {
     "id": 2,
     "kind": "VULNERABILITY",
-    "description": "Avoid using fast hashing algorithms"
+    "severity": "HIGH",
+    "name": "Password hashes should not be computed with a low work factor",
+    "description": "A password hashing function is configured with a work factor too low to resist brute-force attacks.",
+    "fullDescription": "A password hashing function such as BCrypt or Argon2 is only as strong as its cost parameters. Configured with too low a work factor, too little memory, or too few iterations, it degrades into a fast hash that an attacker who obtains the hashes can test billions of candidates against.",
+    "message": "The password hashing function is configured with a work factor too low to resist brute-force attacks.",
+    "hint": "Use a BCrypt work factor of at least 10, or Argon2id with at least 19456 KiB of memory and 2 iterations.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-2",
+    "tags": [
+      "crypto",
+      "hashing"
+    ],
+    "standards": {
+      "cwe": [
+        916,
+        327
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "description": "BCrypt: a work factor below 10 is too low to resist brute-force attacks.",
+          "code": "import ballerina/crypto;\nimport ballerina/io;\n\npublic function main() returns error? {\n    string password = \"mySecurePassword123\";\n    string hashedPassword = check crypto:hashBcrypt(password, 4); // Noncompliant: work factor is too low\n    io:println(\"Hashed Password: \", hashedPassword);\n}\n"
+        },
+        {
+          "description": "Argon2: less than 19,456 KiB of memory is too little to resist brute-force attacks.",
+          "code": "import ballerina/crypto;\nimport ballerina/io;\n\npublic function main() returns error? {\n    string password = \"mySecurePassword123\";\n    string hashedPassword = check crypto:hashArgon2(password, memory = 4096); // Noncompliant: memory configuration is too low\n    io:println(\"Hashed Password: \", hashedPassword);\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "BCrypt: use a work factor of at least 10.",
+          "code": "import ballerina/crypto;\nimport ballerina/io;\n\npublic function hashPassword() returns error? {\n    string password = \"mySecurePassword123\";\n    // Using sufficient work factor (14 or higher for better security)\n    string hashedPassword = check crypto:hashBcrypt(password, 14);\n    io:println(\"Hashed Password: \", hashedPassword);\n}\n"
+        },
+        {
+          "description": "Argon2: use at least 19,456 KiB of memory and 2 iterations.",
+          "code": "import ballerina/crypto;\nimport ballerina/io;\n\npublic function hashPassword() returns error? {\n    string password = \"mySecurePassword123\";\n    // Using recommended parameters: sufficient memory, iterations, and parallelism\n    string hashedPassword = check crypto:hashArgon2(password, iterations = 3, memory = 65536, parallelism = 4);\n    io:println(\"Hashed Password: \", hashedPassword);\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.9.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
   },
   {
     "id": 3,
     "kind": "VULNERABILITY",
-    "description": "Avoid reusing counter mode initialization vectors"
+    "severity": "HIGH",
+    "name": "Initialization vectors should not be hard-coded",
+    "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+    "fullDescription": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+    "message": "The encryption uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every encryption.",
+    "remediationEffort": "MAJOR",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+    "tags": [
+      "crypto",
+      "cipher"
+    ],
+    "standards": {
+      "cwe": [
+        323
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "description": "AES-GCM: the initialization vector is hard-coded, so every encryption with the key reuses it.",
+          "code": "import ballerina/crypto;\n\npublic function encryptData(string data, byte[16] key) returns byte[]|error {\n    byte[16] initialVector = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; // Noncompliant\n    byte[] dataBytes = data.toBytes();\n    return crypto:encryptAesGcm(dataBytes, key, initialVector);\n}\n"
+        },
+        {
+          "description": "AES-CBC: the initialization vector is hard-coded, so every encryption with the key reuses it.",
+          "code": "import ballerina/crypto;\n\npublic function encryptMessage(string message, byte[16] key) returns byte[]|error {\n    byte[16] nonce = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]; // Noncompliant: static nonce\n    byte[] messageBytes = message.toBytes();\n    return crypto:encryptAesCbc(messageBytes, key, nonce);\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "AES-GCM: generate a new initialization vector for each encryption, and return it with the ciphertext, as decryption needs it. `random:createIntInRange` is not cryptographically secure, so use a secure random source in production code.",
+          "code": "import ballerina/crypto;\nimport ballerina/random;\n\npublic function encryptData(string data, byte[16] key) returns [byte[], byte[16]]|error {\n    byte[16] initialVector = [];\n    foreach int i in 0...15 {\n        initialVector[i] = <byte>(check random:createIntInRange(0, 256));\n    }\n    byte[] dataBytes = data.toBytes();\n    byte[] encryptedData = check crypto:encryptAesGcm(dataBytes, key, initialVector);\n    return [encryptedData, initialVector];\n}\n"
+        },
+        {
+          "description": "AES-CBC: generate a new, unpredictable initialization vector for each encryption, and return it with the ciphertext, as decryption needs it. `random:createIntInRange` is not cryptographically secure, so use a secure random source in production code.",
+          "code": "import ballerina/crypto;\nimport ballerina/random;\n\npublic function encryptMessage(string message, byte[16] key) returns [byte[], byte[16]]|error {\n    // Generate a new IV for each encryption\n    byte[16] nonce = [];\n    foreach int i in 0...15 {\n        nonce[i] = <byte>(check random:createIntInRange(0, 256));\n    }\n    byte[] messageBytes = message.toBytes();\n    byte[] encryptedData = check crypto:encryptAesCbc(messageBytes, key, nonce);\n    return [encryptedData, nonce];\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.9.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "kind": "VULNERABILITY",
+    "severity": "MEDIUM",
+    "name": "Weak hashing and signature algorithms should not be used",
+    "description": "A hashing or digital signature operation uses the MD5 or SHA-1 algorithm.",
+    "fullDescription": "Practical collision attacks exist against MD5 and SHA-1, so a digest or signature built on either no longer establishes what was hashed or signed. An attacker can produce a second input with the same digest, letting tampered content pass an integrity check or carry a signature made for other content.",
+    "message": "The operation uses the MD5 or SHA-1 algorithm.",
+    "hint": "Use SHA-256 or stronger for hashing and signing.",
+    "remediationEffort": "EASY",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-4",
+    "tags": [
+      "crypto",
+      "hashing",
+      "signature"
+    ],
+    "standards": {
+      "cwe": [
+        327,
+        328
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/crypto;\n\npublic function digestAndSign(crypto:PrivateKey privateKey) returns byte[]|error {\n    byte[] digest = crypto:hashMd5(\"payload\".toBytes()); // Noncompliant\n    return crypto:signRsaSha1(digest, privateKey); // Noncompliant\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Use SHA-256 or stronger for hashing and signing.",
+          "code": "import ballerina/crypto;\n\npublic function digestAndSign(crypto:PrivateKey privateKey) returns byte[]|error {\n    byte[] digest = crypto:hashSha256(\"payload\".toBytes());\n    return crypto:signRsaSha256(digest, privateKey);\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.13.8",
+        "scanTool": "1.0.0",
+        "library": "2.12.3"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "kind": "VULNERABILITY",
+    "severity": "HIGH",
+    "name": "Key material should not be hard-coded",
+    "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+    "fullDescription": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+    "message": "The operation uses key material that is hard-coded in the source.",
+    "hint": "Declare the key as a configurable variable supplied at deployment, or read it from a key store.",
+    "remediationEffort": "MEDIUM",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+    "tags": [
+      "crypto",
+      "secrets"
+    ],
+    "standards": {
+      "cwe": [
+        321,
+        798
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/crypto;\n\npublic function sign() returns byte[]|error {\n    byte[] key = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];\n    return crypto:hmacSha256(\"payload\".toBytes(), key); // Noncompliant\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Declare the key as a configurable variable supplied at deployment, or read it from a key store.",
+          "code": "import ballerina/crypto;\n\nconfigurable byte[] & readonly key = ?;\n\npublic function sign() returns byte[]|error {\n    return crypto:hmacSha256(\"payload\".toBytes(), key);\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.13.8",
+        "scanTool": "1.0.0",
+        "library": "2.12.3"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "kind": "VULNERABILITY",
+    "severity": "HIGH",
+    "name": "Weak symmetric algorithms should not be used for PGP encryption",
+    "description": "A PGP encryption operation uses a weak symmetric key algorithm or no encryption.",
+    "fullDescription": "The PGP symmetric key algorithm decides the strength of the message encryption. DES, Triple DES, IDEA, Blowfish, CAST5 and SAFER have block or key sizes too small to resist current attacks, and NULL performs no encryption at all.",
+    "message": "The PGP encryption uses a weak symmetric key algorithm, or no encryption.",
+    "hint": "Use AES-256, or leave the option unset to take the library default.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-6",
+    "tags": [
+      "crypto",
+      "pgp"
+    ],
+    "standards": {
+      "cwe": [
+        327
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/crypto;\n\npublic function encrypt() returns byte[]|error {\n    return crypto:encryptPgp(\"payload\".toBytes(), \"public_key.asc\", { // Noncompliant\n        symmetricKeyAlgorithm: crypto:TRIPLE_DES\n    });\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Use AES-256, or leave the option unset to take the library default.",
+          "code": "import ballerina/crypto;\n\npublic function encrypt() returns byte[]|error {\n    return crypto:encryptPgp(\"payload\".toBytes(), \"public_key.asc\", {\n        symmetricKeyAlgorithm: crypto:AES_256\n    });\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.13.8",
+        "scanTool": "1.0.0",
+        "library": "2.12.3"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "kind": "VULNERABILITY",
+    "severity": "HIGH",
+    "name": "Integrity protection should not be disabled for PGP encryption",
+    "description": "A PGP encryption operation disables the integrity check.",
+    "fullDescription": "PGP encryption carries a modification detection code that lets the recipient detect a ciphertext altered in transit. Disabling it lets an attacker modify the decrypted message without detection and enables chosen-ciphertext attacks.",
+    "message": "The PGP encryption disables the integrity check.",
+    "hint": "Leave `withIntegrityCheck` at its default of `true`.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-7",
+    "tags": [
+      "crypto",
+      "pgp"
+    ],
+    "standards": {
+      "cwe": [
+        353,
+        354
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/crypto;\n\npublic function encrypt() returns byte[]|error {\n    return crypto:encryptPgp(\"payload\".toBytes(), \"public_key.asc\", { // Noncompliant\n        withIntegrityCheck: false\n    });\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Leave `withIntegrityCheck` at its default of `true`.",
+          "code": "import ballerina/crypto;\n\npublic function encrypt() returns byte[]|error {\n    return crypto:encryptPgp(\"payload\".toBytes(), \"public_key.asc\");\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.13.8",
+        "scanTool": "1.0.0",
+        "library": "2.12.3"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "kind": "VULNERABILITY",
+    "severity": "MEDIUM",
+    "name": "Short authentication tags should not be used for AES-GCM encryption",
+    "description": "An AES-GCM operation uses an authentication tag shorter than 96 bits.",
+    "fullDescription": "The GCM authentication tag is what the recipient checks to know the ciphertext was not altered, and its length sets the work required to forge one. A tag shorter than 96 bits weakens authentication, and the runtime rejects such sizes, so the call fails.",
+    "message": "The AES-GCM operation uses an authentication tag shorter than 96 bits.",
+    "hint": "Use the default 128-bit tag.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-8",
+    "tags": [
+      "crypto",
+      "cipher"
+    ],
+    "standards": {
+      "cwe": [
+        327
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/crypto;\n\npublic function encrypt(byte[] key, byte[] iv) returns byte[]|error {\n    return crypto:encryptAesGcm(\"payload\".toBytes(), key, iv, crypto:NONE, 32); // Noncompliant\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Use the default 128-bit tag.",
+          "code": "import ballerina/crypto;\n\npublic function encrypt(byte[] key, byte[] iv) returns byte[]|error {\n    return crypto:encryptAesGcm(\"payload\".toBytes(), key, iv, crypto:NONE, 128);\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.13.8",
+        "scanTool": "1.0.0",
+        "library": "2.12.3"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "kind": "VULNERABILITY",
+    "severity": "HIGH",
+    "name": "Verification results should not be discarded",
+    "description": "The result of a signature, password hash or MAC verification is discarded.",
+    "fullDescription": "Signature, password hash and constant-time MAC verification functions return a boolean that says whether the check passed; they do not fail when it does not. Discarding that result means the check runs and establishes nothing, so a forged message or a wrong password is accepted.",
+    "message": "The result of the verification is discarded, so it establishes nothing.",
+    "hint": "Bind the result and act on it.",
+    "remediationEffort": "EASY",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-9",
+    "tags": [
+      "crypto",
+      "signature",
+      "authentication"
+    ],
+    "standards": {
+      "cwe": [
+        347,
+        252
+      ],
+      "owasp": [
+        {
+          "year": 2025,
+          "categories": [
+            4
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/crypto;\n\npublic function verify(byte[] payload, byte[] signature, crypto:PublicKey publicKey) returns error? {\n    boolean _ = check crypto:verifyRsaSha256Signature(payload, signature, publicKey); // Noncompliant\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Bind the result and act on it.",
+          "code": "import ballerina/crypto;\n\npublic function verify(byte[] payload, byte[] signature, crypto:PublicKey publicKey) returns error? {\n    boolean verified = check crypto:verifyRsaSha256Signature(payload, signature, publicKey);\n    if !verified {\n        return error(\"signature verification failed\");\n    }\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.13.8",
+        "scanTool": "1.0.0",
+        "library": "2.12.3"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
+    }
   }
 ]
