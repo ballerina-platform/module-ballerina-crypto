@@ -22,6 +22,7 @@ import io.ballerina.projects.plugins.CompilerPlugin;
 import io.ballerina.projects.plugins.CompilerPluginContext;
 import io.ballerina.scan.ScannerContext;
 import io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.CryptoCodeAnalyzer;
+import io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 /**
  * Crypto compiler plugin.
@@ -35,6 +36,7 @@ public class CryptoCompilerPlugin extends CompilerPlugin {
     public void init(CompilerPluginContext context) {
         Object object = context.userData().get(SCANNER_CONTEXT);
         if (object instanceof ScannerContext scannerContext) {
+            ScanToolCompatibility.warnIfOutdated();
             context.addCodeAnalyzer(new CryptoCodeAnalyzer(scannerContext.getReporter()));
         }
     }

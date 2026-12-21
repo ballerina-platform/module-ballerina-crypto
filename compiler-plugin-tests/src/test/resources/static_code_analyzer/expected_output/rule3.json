@@ -2,401 +2,1566 @@
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 746,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "Public function `funcHardcodedIV` is not `isolated`.",
+    "hint": "Mark function `funcHardcodedIV` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "3ecd06100b2051877bc018c66743a155:1"
+    }
   },
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 46,
-      "endLine": 46,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1681,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
-  },
-  {
-    "location": {
-      "filePath": "func_var_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "func_var_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "inline_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "inline_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 669,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "mod_var_named_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 760,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "mod_var_pos_arg.bal",
-      "startLine": 20,
-      "endLine": 20,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 758,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 24,
-      "endLine": 24,
-      "startColumn": 14,
-      "endColumn": 107,
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 15,
+      "endColumn": 108,
       "startOffset": 937,
-      "length": 93
+      "length": 93,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0d0a652405d6be226c7949556e869c89:1"
+    }
   },
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 26,
-      "endLine": 26,
-      "startColumn": 14,
-      "endColumn": 79,
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 15,
+      "endColumn": 108,
+      "startOffset": 937,
+      "length": 93,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fa728c8cc6b07ae521d74cc8c0ed6980:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 27,
+      "endLine": 27,
+      "startColumn": 15,
+      "endColumn": 80,
       "startOffset": 1047,
-      "length": 65
+      "length": 65,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, \"hardcodedIV1234\".toBytes())"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "71d82f129abccd9e185dde94ea31dbca:1"
+    }
   },
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 29,
-      "endLine": 29,
-      "startColumn": 14,
-      "endColumn": 54,
+      "startLine": 27,
+      "endLine": 27,
+      "startColumn": 15,
+      "endColumn": 80,
+      "startOffset": 1047,
+      "length": 65,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, \"hardcodedIV1234\".toBytes())"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ff46db2b037bb97042e4f3a3d56c64d0:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 15,
+      "endColumn": 55,
       "startOffset": 1209,
-      "length": 40
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "94c155bb885c492614fd01a4afbbd440:1"
+    }
   },
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 32,
-      "endLine": 32,
-      "startColumn": 14,
-      "endColumn": 54,
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 15,
+      "endColumn": 55,
+      "startOffset": 1209,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9bca1fdcd245fa905c1f340f984e5f27:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 33,
+      "endLine": 33,
+      "startColumn": 15,
+      "endColumn": 55,
       "startOffset": 1307,
-      "length": 40
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "94c155bb885c492614fd01a4afbbd440:2"
+    }
   },
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 39,
-      "endLine": 39,
-      "startColumn": 14,
-      "endColumn": 54,
+      "startLine": 33,
+      "endLine": 33,
+      "startColumn": 15,
+      "endColumn": 55,
+      "startOffset": 1307,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9bca1fdcd245fa905c1f340f984e5f27:2"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 37,
+      "endLine": 37,
+      "startColumn": 15,
+      "endColumn": 55,
+      "startOffset": 1427,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "94c155bb885c492614fd01a4afbbd440:3"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 37,
+      "endLine": 37,
+      "startColumn": 15,
+      "endColumn": 55,
+      "startOffset": 1427,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9bca1fdcd245fa905c1f340f984e5f27:3"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 40,
+      "endLine": 40,
+      "startColumn": 15,
+      "endColumn": 55,
       "startOffset": 1517,
-      "length": 40
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "94c155bb885c492614fd01a4afbbd440:4"
+    }
   },
   {
     "location": {
       "filePath": "func_hardcoded_iv_param.bal",
-      "startLine": 42,
-      "endLine": 42,
-      "startColumn": 18,
-      "endColumn": 58,
-      "startOffset": 1630,
-      "length": 40
+      "startLine": 40,
+      "endLine": 40,
+      "startColumn": 15,
+      "endColumn": 55,
+      "startOffset": 1517,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
     },
     "rule": {
-      "id": "ballerina/crypto:3",
-      "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_hardcoded_iv_param.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9bca1fdcd245fa905c1f340f984e5f27:4"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 43,
+      "endLine": 43,
+      "startColumn": 19,
+      "endColumn": 59,
+      "startOffset": 1630,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "94c155bb885c492614fd01a4afbbd440:5"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 47,
+      "endLine": 47,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1681,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "Public function `funcHardcodedIVNegative` is not `isolated`.",
+    "hint": "Mark function `funcHardcodedIVNegative` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "67ce2ec5c4c178feae4f18578366af21:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_hardcoded_iv_param.bal",
+      "startLine": 52,
+      "endLine": 52,
+      "startColumn": 15,
+      "endColumn": 55,
+      "startOffset": 1988,
+      "length": 40,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9bca1fdcd245fa905c1f340f984e5f27:5"
+    }
   },
   {
     "location": {
       "filePath": "func_var_named_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 21,
-      "endColumn": 77,
-      "startOffset": 953,
-      "length": 56
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/crypto:3",
+      "id": "ballerina:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
-      "ruleKind": "VULNERABILITY"
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/func_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal",
+    "message": "Public function `funcVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `funcVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a02d068f617806cdb5a61eb06f290ffd:1"
+    }
   },
   {
     "location": {
-      "filePath": "func_var_pos_arg.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 21,
-      "endColumn": 72,
-      "startOffset": 951,
-      "length": 51
-    },
-    "rule": {
-      "id": "ballerina/crypto:3",
-      "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/func_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "inline_named_arg.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 21,
-      "endColumn": 119,
-      "startOffset": 866,
-      "length": 98
-    },
-    "rule": {
-      "id": "ballerina/crypto:3",
-      "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/inline_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "inline_pos_arg.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 21,
-      "endColumn": 114,
-      "startOffset": 864,
-      "length": 93
-    },
-    "rule": {
-      "id": "ballerina/crypto:3",
-      "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/inline_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "mod_var_named_arg.bal",
+      "filePath": "func_var_named_arg.bal",
       "startLine": 23,
       "endLine": 23,
-      "startColumn": 21,
-      "endColumn": 85,
-      "startOffset": 957,
-      "length": 64
-    },
-    "rule": {
-      "id": "ballerina/crypto:3",
-      "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/mod_var_named_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "mod_var_pos_arg.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 21,
+      "startColumn": 22,
       "endColumn": 78,
       "startOffset": 953,
-      "length": 57
+      "length": 56,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv = initialVector)"
     },
     "rule": {
       "id": "ballerina/crypto:3",
       "numericId": 3,
-      "description": "Avoid reusing counter mode initialization vectors",
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "3cfe704d31d39d401f6950ad91951842:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_var_named_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 78,
+      "startOffset": 953,
+      "length": 56,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv = initialVector)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "65c628ddf20e3bb9d075ff78ad6746f3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_var_pos_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal",
+    "message": "Public function `funcVarPosArg` is not `isolated`.",
+    "hint": "Mark function `funcVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "cfc8c4ae41d0299fa08ce66b55cdd97d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_var_pos_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 73,
+      "startOffset": 951,
+      "length": 51,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, initialVector)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a20dd51a81527ade440b350c513f0725:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "func_var_pos_arg.bal",
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 22,
+      "endColumn": 73,
+      "startOffset": 951,
+      "length": 51,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, initialVector)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/func_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "8ac8b2478ab625dca1e3ab393602e213:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_named_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal",
+    "message": "Public function `inlineNamedArg` is not `isolated`.",
+    "hint": "Mark function `inlineNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "93abc683f613b279879728cfdb411ebb:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_named_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 120,
+      "startOffset": 866,
+      "length": 98,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "37f2ed54afc484d0feca8f4d06b3be38:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_named_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 120,
+      "startOffset": 866,
+      "length": 98,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/inline_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "551a46f80c115c779ad67256b4ede807:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_pos_arg.bal",
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 669,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal",
+    "message": "Public function `inlinePosArg` is not `isolated`.",
+    "hint": "Mark function `inlinePosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "53f6aca7e40a89805c3a644359809233:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_pos_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 115,
+      "startOffset": 864,
+      "length": 93,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "466e2c935a87bcbcccb5835e61ed436a:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_pos_arg.bal",
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 22,
+      "endColumn": 115,
+      "startOffset": 864,
+      "length": 93,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/inline_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "98770e76d2b8845c5f409bd68a8c7bb9:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "mod_var_named_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 760,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal",
+    "message": "Public function `modVarNamedArg` is not `isolated`.",
+    "hint": "Mark function `modVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "4a7c72886fa18048090cf6f1791b69b5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "mod_var_named_arg.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 22,
+      "endColumn": 86,
+      "startOffset": 957,
+      "length": 64,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv = initialVectorModNamed)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "282d9c9cd7e5b59ea7fdcf68362d70fc:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "mod_var_named_arg.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 22,
+      "endColumn": 86,
+      "startOffset": 957,
+      "length": 64,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, iv = initialVectorModNamed)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/mod_var_named_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "deefbb4149422957aca5048e5e7520fa:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "mod_var_pos_arg.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 758,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal",
+    "message": "Public function `modVarPosArg` is not `isolated`.",
+    "hint": "Mark function `modVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a6db4074cee1a92dadf65c4d93351b36:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "mod_var_pos_arg.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 22,
+      "endColumn": 79,
+      "startOffset": 953,
+      "length": 57,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, initialVectorModPos)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:3",
+      "numericId": 3,
+      "name": "Initialization vectors should not be hard-coded",
+      "description": "An AES-CBC or AES-GCM encryption operation uses a hard-coded initialization vector.",
+      "details": "A hard-coded initialization vector is likely to be reused across encryptions with the same key. In GCM, reusing an initialization vector repeats the keystream, which can let an attacker recover plaintext by combining ciphertexts and can expose the authentication key. In CBC, a fixed initialization vector makes identical plaintext prefixes produce identical ciphertext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-3",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          323
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MAJOR",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/mod_var_pos_arg.bal",
-    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal"
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
+    "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "50c823150b6d54bcf05e3e54eacac197:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "mod_var_pos_arg.bal",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 22,
+      "endColumn": 79,
+      "startOffset": 953,
+      "length": 57,
+      "snippet": "crypto:encryptAesGcm(dataBytes, key, initialVectorModPos)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/mod_var_pos_arg.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "285d1c0137c51a2ca4c8226471a87149:1"
+    }
   }
 ]

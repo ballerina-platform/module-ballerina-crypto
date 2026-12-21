@@ -18,36 +18,27 @@
 
 package io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer;
 
-import io.ballerina.scan.Rule;
-
-import static io.ballerina.scan.RuleKind.VULNERABILITY;
-import static io.ballerina.stdlib.crypto.compiler.staticcodeanalyzer.RuleFactory.createRule;
-
+/**
+ * Identifies the static code rules of the Ballerina crypto package, which are defined in {@code rules.json}.
+ */
 public enum CryptoRule {
-    AVOID_WEAK_CIPHER_ALGORITHMS(createRule(1,
-            "Avoid using insecure cipher modes or padding schemes", VULNERABILITY)),
-    AVOID_FAST_HASH_ALGORITHMS(createRule(2,
-            "Avoid using fast hashing algorithms", VULNERABILITY)),
-    AVOID_REUSING_COUNTER_MODE_VECTORS(createRule(3,
-            "Avoid reusing counter mode initialization vectors", VULNERABILITY));
+    AVOID_WEAK_CIPHER_ALGORITHMS(1),
+    AVOID_FAST_HASH_ALGORITHMS(2),
+    AVOID_HARD_CODED_INITIALIZATION_VECTORS(3),
+    AVOID_WEAK_HASH_ALGORITHMS(4),
+    AVOID_HARDCODED_KEY_MATERIAL(5),
+    AVOID_WEAK_PGP_ALGORITHMS(6),
+    ENSURE_PGP_INTEGRITY_CHECK(7),
+    AVOID_SHORT_AUTHENTICATION_TAGS(8),
+    ENSURE_VERIFICATION_RESULT_USED(9);
 
-    private final Rule rule;
+    private final int id;
 
-    CryptoRule(Rule rule) {
-        this.rule = rule;
+    CryptoRule(int id) {
+        this.id = id;
     }
 
     public int getId() {
-        return this.rule.numericId();
-    }
-
-    public String getDescription() {
-        return this.rule.description();
-    }
-
-    @Override
-    public String toString() {
-        return "{\"id\":" + this.getId() + ", \"kind\":\"" + this.rule.kind() + "\"," +
-                " \"description\" : \"" + this.rule.description() + "\"}";
+        return this.id;
     }
 }

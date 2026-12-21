@@ -1,0 +1,639 @@
+[
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 27,
+      "endLine": 27,
+      "startColumn": 37,
+      "endColumn": 89,
+      "startOffset": 939,
+      "length": 52,
+      "snippet": "crypto:hmacSha256(\"payload\".toBytes(), [1, 2, 3, 4])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "aae70543e102c6db4e66012fcb5323fa:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 81,
+      "startOffset": 1071,
+      "length": 59,
+      "snippet": "crypto:hmacSha256(data.toBytes(), [1, 2, 3, 4, 5, 6, 7, 8])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e4b4b86ae5ffb56e45df6719aca19f1d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 34,
+      "endLine": 34,
+      "startColumn": 22,
+      "endColumn": 88,
+      "startOffset": 1222,
+      "length": 66,
+      "snippet": "crypto:encryptAesGcm(data.toBytes(), [9, 9, 9, 9, 9, 9, 9, 9], iv)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "aad497a780f42923cd4d6bb4c76b69cd:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 22,
+      "endColumn": 94,
+      "startOffset": 1402,
+      "length": 72,
+      "snippet": "crypto:decryptPgp(cipherText, privateKeyPath, \"my-passphrase\".toBytes())"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:decryptPgp` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:decryptPgp` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e516339e737adda49d61374dd1257097:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 43,
+      "endLine": 43,
+      "startColumn": 22,
+      "endColumn": 60,
+      "startOffset": 1639,
+      "length": 38,
+      "snippet": "crypto:hmacSha256(data.toBytes(), key)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "046471910f9222f6a84e028377902dde:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 48,
+      "endLine": 48,
+      "startColumn": 22,
+      "endColumn": 58,
+      "startOffset": 1806,
+      "length": 36,
+      "snippet": "crypto:encryptAesEcb(data, keyBytes)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:1",
+      "numericId": 1,
+      "name": "Insecure cipher modes and padding schemes should not be used",
+      "description": "An encryption operation uses a cipher mode or padding scheme that is known to be insecure.",
+      "details": "Cipher modes such as ECB encrypt identical plaintext blocks to identical ciphertext blocks, revealing structure in the data, and padding schemes such as PKCS#1 v1.5 are open to padding oracle attacks that recover plaintext.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-1",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "cipher"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          780
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:encryptAesEcb` uses a cipher mode that is known to be insecure.",
+    "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesEcb`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ad2f0742c100bc66e4cbe06e7bcef4db:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 48,
+      "endLine": 48,
+      "startColumn": 22,
+      "endColumn": 58,
+      "startOffset": 1806,
+      "length": 36,
+      "snippet": "crypto:encryptAesEcb(data, keyBytes)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:encryptAesEcb` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:encryptAesEcb` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ce109ad4681bef7721b5670a360e9732:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 52,
+      "endLine": 52,
+      "startColumn": 22,
+      "endColumn": 98,
+      "startOffset": 1927,
+      "length": 76,
+      "snippet": "crypto:hmacSha256(data.toBytes(), base16 `00112233445566778899aabbccddeeff`)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "12d04e71715215113c3a5aeef513c5fe:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 56,
+      "endLine": 56,
+      "startColumn": 22,
+      "endColumn": 73,
+      "startOffset": 2080,
+      "length": 51,
+      "snippet": "crypto:hmacSha256(data.toBytes(), SECRET.toBytes())"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "790619cd663f6c9c9b1cf8557a6e9dfd:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 60,
+      "endLine": 60,
+      "startColumn": 22,
+      "endColumn": 66,
+      "startOffset": 2211,
+      "length": 44,
+      "snippet": "crypto:hmacSha256(data.toBytes(), FINAL_KEY)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "01374138d768460299203ef53e81ad64:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 64,
+      "endLine": 64,
+      "startColumn": 33,
+      "endColumn": 111,
+      "startOffset": 2339,
+      "length": 78,
+      "snippet": "crypto:decodeRsaPrivateKeyFromContent(\"-----BEGIN PRIVATE KEY-----\".toBytes())"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:decodeRsaPrivateKeyFromContent` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:decodeRsaPrivateKeyFromContent` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "cee4e246a9ce5f239f7d1903c5951ff5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 68,
+      "endLine": 68,
+      "startColumn": 22,
+      "endColumn": 69,
+      "startOffset": 2495,
+      "length": 47,
+      "snippet": "crypto:hkdfSha256([1, 2, 3, 4, 5, 6, 7, 8], 32)"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hkdfSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hkdfSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0a26d61d93abd3f08c05253dbbdddac4:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "hardcoded_key.bal",
+      "startLine": 72,
+      "endLine": 72,
+      "startColumn": 23,
+      "endColumn": 70,
+      "startOffset": 2630,
+      "length": 47,
+      "snippet": "crypto:hmacSha256(data.toBytes(), [1, 2, 3, 4])"
+    },
+    "rule": {
+      "id": "ballerina/crypto:5",
+      "numericId": 5,
+      "name": "Key material should not be hard-coded",
+      "description": "A cryptographic operation uses key material that is hard-coded in the source.",
+      "details": "Key material embedded in the source is present in the repository, every clone, build artefacts and images built from them. It cannot be rotated without a code change and is identical across every environment.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-crypto-5",
+      "severity": "HIGH",
+      "tags": [
+        "crypto",
+        "secrets"
+      ],
+      "standards": {
+        "cwe": [
+          321,
+          798
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/hardcoded_key.bal",
+    "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/hardcoded_key.bal",
+    "message": "`crypto:hmacSha256` uses key material that is hard-coded in the source.",
+    "hint": "Declare the key passed to `crypto:hmacSha256` as a configurable variable supplied at deployment, or read it from a key store.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "098ea2379d98b24eb77db10613f6734f:1"
+    }
+  }
+]
