@@ -29,7 +29,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "Public function `funcHardcodedIV` is not `isolated`.",
     "hint": "Mark function `funcHardcodedIV` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -77,7 +77,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -126,7 +126,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -174,7 +174,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -223,7 +223,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -271,7 +271,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -320,7 +320,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -368,7 +368,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -417,7 +417,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -465,7 +465,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -514,7 +514,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -562,7 +562,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -611,7 +611,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -659,7 +659,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -697,7 +697,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "Public function `funcHardcodedIVNegative` is not `isolated`.",
     "hint": "Mark function `funcHardcodedIVNegative` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -746,7 +746,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_hardcoded_iv_param.bal",
+    "fileName": "rule3/func_hardcoded_iv_param.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_hardcoded_iv_param.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -784,7 +784,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "func_var_named_arg.bal",
+    "fileName": "rule3/func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal",
     "message": "Public function `funcVarNamedArg` is not `isolated`.",
     "hint": "Mark function `funcVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -832,7 +832,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_var_named_arg.bal",
+    "fileName": "rule3/func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -881,7 +881,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_var_named_arg.bal",
+    "fileName": "rule3/func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_named_arg.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -919,7 +919,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "func_var_pos_arg.bal",
+    "fileName": "rule3/func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal",
     "message": "Public function `funcVarPosArg` is not `isolated`.",
     "hint": "Mark function `funcVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -967,7 +967,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_var_pos_arg.bal",
+    "fileName": "rule3/func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -1016,7 +1016,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "func_var_pos_arg.bal",
+    "fileName": "rule3/func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/func_var_pos_arg.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -1054,7 +1054,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "inline_named_arg.bal",
+    "fileName": "rule3/inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal",
     "message": "Public function `inlineNamedArg` is not `isolated`.",
     "hint": "Mark function `inlineNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1102,7 +1102,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "inline_named_arg.bal",
+    "fileName": "rule3/inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -1151,7 +1151,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "inline_named_arg.bal",
+    "fileName": "rule3/inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_named_arg.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -1189,7 +1189,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "inline_pos_arg.bal",
+    "fileName": "rule3/inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal",
     "message": "Public function `inlinePosArg` is not `isolated`.",
     "hint": "Mark function `inlinePosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1237,7 +1237,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "inline_pos_arg.bal",
+    "fileName": "rule3/inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -1286,7 +1286,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "inline_pos_arg.bal",
+    "fileName": "rule3/inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/inline_pos_arg.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -1324,7 +1324,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "mod_var_named_arg.bal",
+    "fileName": "rule3/mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal",
     "message": "Public function `modVarNamedArg` is not `isolated`.",
     "hint": "Mark function `modVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1372,7 +1372,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "mod_var_named_arg.bal",
+    "fileName": "rule3/mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -1421,7 +1421,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "mod_var_named_arg.bal",
+    "fileName": "rule3/mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_named_arg.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -1459,7 +1459,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "mod_var_pos_arg.bal",
+    "fileName": "rule3/mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal",
     "message": "Public function `modVarPosArg` is not `isolated`.",
     "hint": "Mark function `modVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1507,7 +1507,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "mod_var_pos_arg.bal",
+    "fileName": "rule3/mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal",
     "message": "`crypto:encryptAesGcm` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesGcm` call.",
@@ -1556,7 +1556,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "mod_var_pos_arg.bal",
+    "fileName": "rule3/mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/mod_var_pos_arg.bal",
     "message": "`crypto:encryptAesGcm` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesGcm` as a configurable variable supplied at deployment, or read it from a key store.",

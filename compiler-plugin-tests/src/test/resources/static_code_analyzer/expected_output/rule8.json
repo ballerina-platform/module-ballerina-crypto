@@ -39,7 +39,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
@@ -87,7 +87,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
@@ -135,7 +135,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:decryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:decryptAesGcm`.",
@@ -183,7 +183,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
@@ -231,7 +231,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
@@ -279,7 +279,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",
@@ -327,7 +327,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "short_tag.bal",
+    "fileName": "rule8/short_tag.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule8/short_tag.bal",
     "message": "`crypto:encryptAesGcm` uses an authentication tag shorter than 96 bits.",
     "hint": "Use the default 128-bit tag with `crypto:encryptAesGcm`.",

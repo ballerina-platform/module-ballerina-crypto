@@ -39,7 +39,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_pgp_algorithm.bal",
+    "fileName": "rule6/weak_pgp_algorithm.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/weak_pgp_algorithm.bal",
     "message": "`crypto:encryptPgp` uses a weak symmetric key algorithm, or no encryption.",
     "hint": "Use AES-256 as the symmetric key algorithm of `crypto:encryptPgp`, or leave it unset to take the library default.",
@@ -87,7 +87,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_pgp_algorithm.bal",
+    "fileName": "rule6/weak_pgp_algorithm.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/weak_pgp_algorithm.bal",
     "message": "`crypto:encryptPgp` uses a weak symmetric key algorithm, or no encryption.",
     "hint": "Use AES-256 as the symmetric key algorithm of `crypto:encryptPgp`, or leave it unset to take the library default.",
@@ -135,7 +135,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_pgp_algorithm.bal",
+    "fileName": "rule6/weak_pgp_algorithm.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/weak_pgp_algorithm.bal",
     "message": "`crypto:encryptPgp` uses a weak symmetric key algorithm, or no encryption.",
     "hint": "Use AES-256 as the symmetric key algorithm of `crypto:encryptPgp`, or leave it unset to take the library default.",
@@ -183,7 +183,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_pgp_algorithm.bal",
+    "fileName": "rule6/weak_pgp_algorithm.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/weak_pgp_algorithm.bal",
     "message": "`crypto:encryptPgp` uses a weak symmetric key algorithm, or no encryption.",
     "hint": "Use AES-256 as the symmetric key algorithm of `crypto:encryptPgp`, or leave it unset to take the library default.",
@@ -231,7 +231,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_pgp_algorithm.bal",
+    "fileName": "rule6/weak_pgp_algorithm.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/weak_pgp_algorithm.bal",
     "message": "`crypto:encryptPgp` uses a weak symmetric key algorithm, or no encryption.",
     "hint": "Use AES-256 as the symmetric key algorithm of `crypto:encryptPgp`, or leave it unset to take the library default.",
@@ -279,7 +279,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_pgp_algorithm.bal",
+    "fileName": "rule6/weak_pgp_algorithm.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/weak_pgp_algorithm.bal",
     "message": "`crypto:encryptPgp` uses a weak symmetric key algorithm, or no encryption.",
     "hint": "Use AES-256 as the symmetric key algorithm of `crypto:encryptPgp`, or leave it unset to take the library default.",

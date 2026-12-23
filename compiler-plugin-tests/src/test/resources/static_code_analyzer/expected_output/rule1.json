@@ -29,7 +29,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_cbc.bal",
+    "fileName": "rule1/aes_cbc.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc.bal",
     "message": "Public function `aesCbc` is not `isolated`.",
     "hint": "Mark function `aesCbc` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -78,7 +78,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_cbc.bal",
+    "fileName": "rule1/aes_cbc.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc.bal",
     "message": "`crypto:encryptAesCbc` uses a cipher mode that is known to be insecure.",
     "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesCbc`.",
@@ -116,7 +116,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_cbc_as_import.bal",
+    "fileName": "rule1/aes_cbc_as_import.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc_as_import.bal",
     "message": "Public function `aesCbcAsImport` is not `isolated`.",
     "hint": "Mark function `aesCbcAsImport` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -165,7 +165,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_cbc_as_import.bal",
+    "fileName": "rule1/aes_cbc_as_import.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_cbc_as_import.bal",
     "message": "`c:encryptAesCbc` uses a cipher mode that is known to be insecure.",
     "hint": "Use AES-GCM, an authenticated mode, instead of `c:encryptAesCbc`.",
@@ -203,7 +203,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_ecb.bal",
+    "fileName": "rule1/aes_ecb.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb.bal",
     "message": "Public function `aesEcb` is not `isolated`.",
     "hint": "Mark function `aesEcb` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -252,7 +252,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_ecb.bal",
+    "fileName": "rule1/aes_ecb.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb.bal",
     "message": "`crypto:encryptAesEcb` uses a cipher mode that is known to be insecure.",
     "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesEcb`.",
@@ -290,7 +290,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_ecb_as_import.bal",
+    "fileName": "rule1/aes_ecb_as_import.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb_as_import.bal",
     "message": "Public function `aesEcbAsImport` is not `isolated`.",
     "hint": "Mark function `aesEcbAsImport` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -339,7 +339,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "aes_ecb_as_import.bal",
+    "fileName": "rule1/aes_ecb_as_import.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/aes_ecb_as_import.bal",
     "message": "`c:encryptAesEcb` uses a cipher mode that is known to be insecure.",
     "hint": "Use AES-GCM, an authenticated mode, instead of `c:encryptAesEcb`.",
@@ -388,7 +388,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptAesEcb` uses a cipher mode that is known to be insecure.",
     "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesEcb`.",
@@ -437,7 +437,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptAesEcb` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesEcb` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -486,7 +486,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptAesCbc` uses a cipher mode that is known to be insecure.",
     "hint": "Use AES-GCM, an authenticated mode, instead of `crypto:encryptAesCbc`.",
@@ -534,7 +534,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptAesCbc` uses a hard-coded initialization vector.",
     "hint": "Generate a fresh, random initialization vector for every `crypto:encryptAesCbc` call.",
@@ -583,7 +583,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptAesCbc` uses key material that is hard-coded in the source.",
     "hint": "Declare the key passed to `crypto:encryptAesCbc` as a configurable variable supplied at deployment, or read it from a key store.",
@@ -638,7 +638,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -687,7 +687,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptRsaEcb` uses PKCS #1 v1.5 padding, which is known to be insecure.",
     "hint": "Use OAEP padding with `crypto:encryptRsaEcb`.",
@@ -736,7 +736,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptRsaEcb` uses PKCS #1 v1.5 padding, which is known to be insecure.",
     "hint": "Use OAEP padding with `crypto:encryptRsaEcb`.",
@@ -785,7 +785,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_cipher_algo.bal",
+    "fileName": "rule1/weak_cipher_algo.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/weak_cipher_algo.bal",
     "message": "`crypto:encryptRsaEcb` uses PKCS #1 v1.5 padding, which is known to be insecure.",
     "hint": "Use OAEP padding with `crypto:encryptRsaEcb`.",

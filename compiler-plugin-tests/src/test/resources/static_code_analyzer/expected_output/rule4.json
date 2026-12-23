@@ -41,7 +41,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_hash.bal",
+    "fileName": "rule4/weak_hash.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_hash.bal",
     "message": "`crypto:hashMd5` uses the MD5 or SHA-1 algorithm.",
     "hint": "Use SHA-256 or stronger instead of `crypto:hashMd5`.",
@@ -91,7 +91,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_hash.bal",
+    "fileName": "rule4/weak_hash.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_hash.bal",
     "message": "`crypto:hashSha1` uses the MD5 or SHA-1 algorithm.",
     "hint": "Use SHA-256 or stronger instead of `crypto:hashSha1`.",
@@ -141,7 +141,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_signature.bal",
+    "fileName": "rule4/weak_signature.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
     "message": "`crypto:signRsaMd5` uses the MD5 or SHA-1 algorithm.",
     "hint": "Use SHA-256 or stronger instead of `crypto:signRsaMd5`.",
@@ -191,7 +191,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_signature.bal",
+    "fileName": "rule4/weak_signature.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
     "message": "`crypto:signRsaSha1` uses the MD5 or SHA-1 algorithm.",
     "hint": "Use SHA-256 or stronger instead of `crypto:signRsaSha1`.",
@@ -241,7 +241,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_signature.bal",
+    "fileName": "rule4/weak_signature.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
     "message": "`crypto:verifyRsaMd5Signature` uses the MD5 or SHA-1 algorithm.",
     "hint": "Use SHA-256 or stronger instead of `crypto:verifyRsaMd5Signature`.",
@@ -291,7 +291,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "weak_signature.bal",
+    "fileName": "rule4/weak_signature.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/weak_signature.bal",
     "message": "`crypto:verifyRsaSha1Signature` uses the MD5 or SHA-1 algorithm.",
     "hint": "Use SHA-256 or stronger instead of `crypto:verifyRsaSha1Signature`.",
