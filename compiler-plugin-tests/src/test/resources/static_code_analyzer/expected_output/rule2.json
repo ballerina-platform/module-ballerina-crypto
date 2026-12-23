@@ -29,7 +29,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "Public function `ArgonFunc` is not `isolated`.",
     "hint": "Mark function `ArgonFunc` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -84,7 +84,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -139,7 +139,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -194,7 +194,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -243,7 +243,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -298,7 +298,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -347,7 +347,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -402,7 +402,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -451,7 +451,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -506,7 +506,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -555,7 +555,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -610,7 +610,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -665,7 +665,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func.bal",
+    "fileName": "rule2/argon_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -703,7 +703,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func_var_named_arg.bal",
+    "fileName": "rule2/argon_func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_named_arg.bal",
     "message": "Public function `ArgonFuncVarNamedArg` is not `isolated`.",
     "hint": "Mark function `ArgonFuncVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -752,7 +752,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func_var_named_arg.bal",
+    "fileName": "rule2/argon_func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_named_arg.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -790,7 +790,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func_var_pos_arg.bal",
+    "fileName": "rule2/argon_func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_pos_arg.bal",
     "message": "Public function `ArgonFuncVarPosArg` is not `isolated`.",
     "hint": "Mark function `ArgonFuncVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -839,7 +839,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_func_var_pos_arg.bal",
+    "fileName": "rule2/argon_func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_func_var_pos_arg.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -877,7 +877,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_inline_named_arg.bal",
+    "fileName": "rule2/argon_inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_named_arg.bal",
     "message": "Public function `ArgonNamedArg` is not `isolated`.",
     "hint": "Mark function `ArgonNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -926,7 +926,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_inline_named_arg.bal",
+    "fileName": "rule2/argon_inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_named_arg.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -964,7 +964,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_inline_pos_arg.bal",
+    "fileName": "rule2/argon_inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_pos_arg.bal",
     "message": "Public function `ArgonPosArg` is not `isolated`.",
     "hint": "Mark function `ArgonPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1013,7 +1013,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_inline_pos_arg.bal",
+    "fileName": "rule2/argon_inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_inline_pos_arg.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -1051,7 +1051,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_mod_var_named_arg.bal",
+    "fileName": "rule2/argon_mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_named_arg.bal",
     "message": "Public function `ArgonModVarNamedArg` is not `isolated`.",
     "hint": "Mark function `ArgonModVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1100,7 +1100,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_mod_var_named_arg.bal",
+    "fileName": "rule2/argon_mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_named_arg.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -1138,7 +1138,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_mod_var_pos_arg.bal",
+    "fileName": "rule2/argon_mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_pos_arg.bal",
     "message": "Public function `ArgonModVarPosArg` is not `isolated`.",
     "hint": "Mark function `ArgonModVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1187,7 +1187,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "argon_mod_var_pos_arg.bal",
+    "fileName": "rule2/argon_mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/argon_mod_var_pos_arg.bal",
     "message": "`crypto:hashArgon2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashArgon2` to the recommended minimum.",
@@ -1225,7 +1225,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_func_var_named_arg.bal",
+    "fileName": "rule2/bcrypt_func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_named_arg.bal",
     "message": "Public function `bcryptFuncVarNamedArg` is not `isolated`.",
     "hint": "Mark function `bcryptFuncVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1274,7 +1274,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_func_var_named_arg.bal",
+    "fileName": "rule2/bcrypt_func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_named_arg.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1312,7 +1312,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_func_var_pos_arg.bal",
+    "fileName": "rule2/bcrypt_func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_pos_arg.bal",
     "message": "Public function `bcryptFuncVarPosArg` is not `isolated`.",
     "hint": "Mark function `bcryptFuncVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1361,7 +1361,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_func_var_pos_arg.bal",
+    "fileName": "rule2/bcrypt_func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_func_var_pos_arg.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1399,7 +1399,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_hex_work_factor.bal",
+    "fileName": "rule2/bcrypt_hex_work_factor.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_hex_work_factor.bal",
     "message": "Public function `bcryptHexWorkFactor` is not `isolated`.",
     "hint": "Mark function `bcryptHexWorkFactor` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1448,7 +1448,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_hex_work_factor.bal",
+    "fileName": "rule2/bcrypt_hex_work_factor.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_hex_work_factor.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1486,7 +1486,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_inline_named_arg.bal",
+    "fileName": "rule2/bcrypt_inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_named_arg.bal",
     "message": "Public function `bcryptNamedArg` is not `isolated`.",
     "hint": "Mark function `bcryptNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1535,7 +1535,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_inline_named_arg.bal",
+    "fileName": "rule2/bcrypt_inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_named_arg.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1573,7 +1573,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_inline_pos_arg.bal",
+    "fileName": "rule2/bcrypt_inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_pos_arg.bal",
     "message": "Public function `bcryptPosArg` is not `isolated`.",
     "hint": "Mark function `bcryptPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1622,7 +1622,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_inline_pos_arg.bal",
+    "fileName": "rule2/bcrypt_inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_inline_pos_arg.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1660,7 +1660,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_mod_var_named_arg.bal",
+    "fileName": "rule2/bcrypt_mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_named_arg.bal",
     "message": "Public function `bcryptModVarNamedArg` is not `isolated`.",
     "hint": "Mark function `bcryptModVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1709,7 +1709,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_mod_var_named_arg.bal",
+    "fileName": "rule2/bcrypt_mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_named_arg.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1747,7 +1747,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_mod_var_pos_arg.bal",
+    "fileName": "rule2/bcrypt_mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_pos_arg.bal",
     "message": "Public function `bcryptModVarPosArg` is not `isolated`.",
     "hint": "Mark function `bcryptModVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1796,7 +1796,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "bcrypt_mod_var_pos_arg.bal",
+    "fileName": "rule2/bcrypt_mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/bcrypt_mod_var_pos_arg.bal",
     "message": "`crypto:hashBcrypt` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashBcrypt` to the recommended minimum.",
@@ -1834,7 +1834,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "Public function `pbkdf2Func` is not `isolated`.",
     "hint": "Mark function `pbkdf2Func` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -1883,7 +1883,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -1938,7 +1938,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -1987,7 +1987,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2042,7 +2042,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2091,7 +2091,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2146,7 +2146,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2195,7 +2195,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2250,7 +2250,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2305,7 +2305,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2360,7 +2360,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2415,7 +2415,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2470,7 +2470,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2519,7 +2519,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2574,7 +2574,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2623,7 +2623,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2678,7 +2678,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2727,7 +2727,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2782,7 +2782,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func.bal",
+    "fileName": "rule2/pbkdf2_func.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func.bal",
     "message": "`password` is set to a hard-coded secret.",
     "hint": "Remove the secret from the source: read `password` from a configurable variable without a default value, or from a secret store.",
@@ -2820,7 +2820,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func_var_named_arg.bal",
+    "fileName": "rule2/pbkdf2_func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_named_arg.bal",
     "message": "Public function `pbkdf2FuncVarNamedArg` is not `isolated`.",
     "hint": "Mark function `pbkdf2FuncVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -2869,7 +2869,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func_var_named_arg.bal",
+    "fileName": "rule2/pbkdf2_func_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_named_arg.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2907,7 +2907,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func_var_pos_arg.bal",
+    "fileName": "rule2/pbkdf2_func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_pos_arg.bal",
     "message": "Public function `pbkdf2FuncVarPosArg` is not `isolated`.",
     "hint": "Mark function `pbkdf2FuncVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -2956,7 +2956,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_func_var_pos_arg.bal",
+    "fileName": "rule2/pbkdf2_func_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_func_var_pos_arg.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -2994,7 +2994,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_inline_named_arg.bal",
+    "fileName": "rule2/pbkdf2_inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_named_arg.bal",
     "message": "Public function `pbkdf2NamedArg` is not `isolated`.",
     "hint": "Mark function `pbkdf2NamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -3043,7 +3043,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_inline_named_arg.bal",
+    "fileName": "rule2/pbkdf2_inline_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_named_arg.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -3081,7 +3081,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_inline_pos_arg.bal",
+    "fileName": "rule2/pbkdf2_inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_pos_arg.bal",
     "message": "Public function `pbkdf2PosArg` is not `isolated`.",
     "hint": "Mark function `pbkdf2PosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -3130,7 +3130,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_inline_pos_arg.bal",
+    "fileName": "rule2/pbkdf2_inline_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_inline_pos_arg.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -3168,7 +3168,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_mod_var_named_arg.bal",
+    "fileName": "rule2/pbkdf2_mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_named_arg.bal",
     "message": "Public function `pbkdf2ModVarNamedArg` is not `isolated`.",
     "hint": "Mark function `pbkdf2ModVarNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -3217,7 +3217,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_mod_var_named_arg.bal",
+    "fileName": "rule2/pbkdf2_mod_var_named_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_named_arg.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
@@ -3255,7 +3255,7 @@
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_mod_var_pos_arg.bal",
+    "fileName": "rule2/pbkdf2_mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_pos_arg.bal",
     "message": "Public function `pbkdf2ModVarPosArg` is not `isolated`.",
     "hint": "Mark function `pbkdf2ModVarPosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
@@ -3304,7 +3304,7 @@
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
-    "fileName": "pbkdf2_mod_var_pos_arg.bal",
+    "fileName": "rule2/pbkdf2_mod_var_pos_arg.bal",
     "filePath": "module-ballerina-crypto/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/pbkdf2_mod_var_pos_arg.bal",
     "message": "`crypto:hashPbkdf2` is configured with a work factor too low to resist brute-force attacks.",
     "hint": "Raise the work factor of `crypto:hashPbkdf2` to the recommended minimum.",
